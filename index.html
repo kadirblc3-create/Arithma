@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#6C5CE7">
+<title>Arithma-Matematik PDF</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #6C5CE7;
+  --purple-dark: #5A4BD1;
+  --purple-light: #8B7FF0;
+  --purple-xlight: #EDE9FF;
+  --white: #FFFFFF;
+  --bg: #F5F6FA;
+  --green: #00C853;
+  --green-light: #E8FFF2;
+  --red: #FF5252;
+  --red-light: #FFF0F0;
+  --blue: #4DA3FF;
+  --blue-light: #EBF4FF;
+  --gold: #FFD700;
+  --text: #2D3436;
+  --text-muted: #636E72;
+  --border: #E0E0E0;
+  --shadow: 0 4px 24px rgba(108,92,231,0.13);
+  --shadow-sm: 0 2px 8px rgba(108,92,231,0.08);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;width:100%;top:0;left:0;touch-action:pan-x pan-y;}
+html{height:100%;overflow:hidden;overscroll-behavior:none;}
+
+/* === GENEL === */
+.hidden{display:none!important;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;transition:all .2s;text-decoration:none;min-height:48px;-webkit-tap-highlight-color:transparent;}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 4px 16px rgba(108,92,231,0.35);}
+.btn-primary:hover{background:var(--purple-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,92,231,0.4);}
+.btn-secondary{background:#fff;color:var(--purple);border:2px solid var(--purple);}
+.btn-secondary:hover{background:var(--purple-xlight);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-sm{padding:8px 16px;font-size:13px;}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:700;}
+.badge-purple{background:var(--purple-xlight);color:var(--purple);}
+.badge-green{background:var(--green-light);color:var(--green);}
+.badge-red{background:var(--red-light);color:var(--red);}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+
+/* === HEADER === */
+.app-header{background:linear-gradient(135deg,var(--purple) 0%,#a29bfe 100%);padding:0 16px;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(108,92,231,0.3);position:fixed;top:0;left:0;right:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;}
+.logo-icon{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.logo-text{font-family:'Baloo 2',sans-serif;font-size:19px;font-weight:900;letter-spacing:-0.5px;line-height:1;white-space:nowrap;}
+.logo-sub{display:none;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.lang-select{background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:6px 10px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;cursor:pointer;max-width:110px;}
+.lang-select option{background:#6C5CE7;color:#fff;}
+.user-pill{background:rgba(255,255,255,0.2);border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:6px 12px;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;}
+
+/* === ALT NAV (MOBİL TAB BAR) === */
+.main-nav{background:#fff;border-top:1px solid var(--border);display:flex;align-items:center;padding:0;gap:0;position:fixed;bottom:0;left:0;right:0;z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,0.08);height:62px;padding-bottom:env(safe-area-inset-bottom);}
+.nav-item{flex:1;padding:8px 4px 6px;font-weight:700;font-size:10px;color:var(--text-muted);cursor:pointer;border-top:3px solid transparent;border-bottom:none;transition:all .2s;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.nav-item .nav-icon{font-size:22px;line-height:1;}
+.nav-item .nav-label{font-size:10px;font-weight:700;}
+.nav-item:hover{color:var(--purple);}
+.nav-item.active{color:var(--purple);border-top-color:var(--purple);background:var(--purple-xlight);}
+
+/* === SCREENS === */
+.screen{display:none;}
+.screen.active{display:block;position:fixed;top:64px;left:0;right:0;bottom:62px;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:auto;touch-action:pan-y;}
+.page-content{padding:16px 16px 24px;overscroll-behavior:none;}
+
+/* === DASHBOARD === */
+.welcome-banner{background:linear-gradient(135deg,var(--purple) 0%,#a29bfe 100%);border-radius:var(--radius);padding:22px 20px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden;}
+.welcome-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:rgba(255,255,255,0.1);border-radius:50%;}
+.welcome-banner::after{content:'';position:absolute;right:60px;bottom:-60px;width:150px;height:150px;background:rgba(255,255,255,0.07);border-radius:50%;}
+.welcome-title{font-family:'Baloo 2',sans-serif;font-size:23px;font-weight:800;margin-bottom:6px;}
+.welcome-sub{opacity:.85;font-size:14px;}
+/* === ANA EKRAN 3 KART (ALT ALTA) === */
+.home-grid{display:flex;flex-direction:column;gap:14px;margin-top:0;}
+.home-card-v{background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 4px 20px rgba(108,92,231,0.10);cursor:pointer;display:flex;align-items:center;gap:16px;transition:transform .15s;-webkit-tap-highlight-color:transparent;border:2px solid transparent;}
+.home-card-v:active{transform:scale(0.98);border-color:var(--purple);}
+.home-card-v-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.13);line-height:1;}
+.home-card-v-info{flex:1;}
+.home-card-v-label{font-size:16px;font-weight:800;color:var(--text);margin-bottom:3px;}
+.home-card-v-sub{font-size:12px;color:var(--text-muted);font-weight:600;}
+.home-card-v-pts{color:#fff;font-size:11px;font-weight:800;border-radius:50px;white-space:nowrap;width:68px;height:28px;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:3px;overflow:hidden;flex-shrink:0;}
+.home-card-v-arrow{font-size:24px;color:var(--text-muted);font-weight:300;margin-left:4px;}
+
+/* === WELCOME BANNER === */
+.welcome-banner{background:linear-gradient(135deg,var(--purple) 0%,#a29bfe 100%);border-radius:var(--radius);padding:22px 20px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden;}
+
+.stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;}
+.stat-card{background:#fff;border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.stat-icon.purple{background:var(--purple-xlight);}
+.stat-icon.green{background:var(--green-light);}
+.stat-icon.blue{background:var(--blue-light);}
+.stat-icon.gold{background:#FFF9E6;}
+.stat-val{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;line-height:1;}
+.stat-label{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px;}
+.section-title{font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.quick-start-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;}
+.quick-card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm);cursor:pointer;transition:all .2s;text-align:center;border:2px solid transparent;active-opacity:0.7;}
+.quick-card:active{border-color:var(--purple);background:var(--purple-xlight);}
+.quick-card-icon{font-size:28px;margin-bottom:8px;}
+.quick-card-label{font-weight:800;font-size:14px;color:var(--text);margin-bottom:2px;}
+.quick-card-sub{font-size:11px;color:var(--text-muted);}
+.dashboard-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.recent-list{display:flex;flex-direction:column;gap:12px;}
+.recent-item{display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg);border-radius:var(--radius-sm);}
+.recent-op{width:38px;height:38px;border-radius:10px;background:var(--purple-xlight);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0;}
+.recent-info{flex:1;}
+.recent-title{font-weight:700;font-size:14px;}
+.recent-date{font-size:12px;color:var(--text-muted);}
+.recent-score{font-weight:800;font-size:15px;}
+.award-list{display:flex;flex-direction:column;gap:12px;}
+.award-item{display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg);border-radius:var(--radius-sm);}
+.award-icon{font-size:28px;}
+.award-info{flex:1;}
+.award-name{font-weight:700;font-size:14px;}
+.award-date{font-size:12px;color:var(--text-muted);}
+
+/* === PRATİK === */
+.practice-setup{max-width:100%;margin:0 auto;}
+.setup-step{margin-bottom:18px;}
+.setup-label{font-weight:800;font-size:12px;margin-bottom:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;}
+.option-group{display:flex;gap:8px;flex-wrap:wrap;}
+.opt-btn{padding:10px 16px;border-radius:50px;border:2px solid var(--border);background:#fff;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;transition:all .15s;min-height:44px;display:flex;align-items:center;}
+.opt-btn.selected{border-color:var(--purple);background:var(--purple-xlight);color:var(--purple);}
+.opt-btn:active{transform:scale(0.97);}
+.opt-btn{-webkit-tap-highlight-color:transparent;}
+
+/* === SORU EKRANI === */
+.quiz-header{background:#fff;border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);gap:8px;}
+.quiz-progress-wrap{flex:1;margin:0 10px;}
+.quiz-progress-bar{height:8px;background:var(--bg);border-radius:50px;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:50px;transition:width .4s;}
+.quiz-counter{font-weight:700;font-size:12px;color:var(--text-muted);margin-top:4px;}
+.timer-badge{background:var(--purple-xlight);color:var(--purple);padding:6px 12px;border-radius:50px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;}
+.score-live{background:var(--green-light);color:var(--green);padding:6px 12px;border-radius:50px;font-weight:800;font-size:14px;}
+
+/* Alt alta soru stili */
+.question-vertical{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow);max-width:520px;margin:0 auto;text-align:right;}
+.question-vertical .num-top{font-size:52px;font-weight:900;font-family:'Baloo 2',sans-serif;line-height:1.1;}
+.question-vertical .op-row{display:flex;align-items:center;gap:16px;justify-content:flex-end;}
+.question-vertical .op-sym{font-size:42px;font-weight:900;color:var(--purple);font-family:'Baloo 2',sans-serif;}
+.question-vertical .num-bot{font-size:52px;font-weight:900;font-family:'Baloo 2',sans-serif;line-height:1.1;}
+.question-vertical .divider-line{border:none;border-top:3px solid var(--text);margin:12px 0;}
+.answer-boxes{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;}
+.answer-box{width:62px;height:72px;border:3px solid var(--border);border-radius:12px;font-size:36px;font-weight:900;text-align:center;font-family:'Baloo 2',sans-serif;background:#fff;transition:all .2s;outline:none;}
+.answer-box:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(108,92,231,0.2);}
+.answer-box.correct{border-color:var(--green);background:var(--green-light);color:var(--green);}
+.answer-box.wrong{border-color:var(--red);background:var(--red-light);color:var(--red);}
+.carry-box{width:62px;height:32px;font-size:18px;text-align:center;font-weight:700;background:var(--purple-xlight);border:2px dashed var(--purple-light);border-radius:8px;outline:none;font-family:'Nunito',sans-serif;color:var(--purple);}
+
+/* Yan yana soru stili - MOBİL */
+.question-horizontal{background:#fff;border-radius:var(--radius);padding:32px 20px 28px;box-shadow:var(--shadow);margin:0 auto;}
+.eq-display{display:flex;align-items:center;gap:12px;font-size:44px;font-weight:900;font-family:'Baloo 2',sans-serif;justify-content:center;flex-wrap:wrap;}
+.eq-op{color:var(--purple);}
+.eq-eq{color:var(--text-muted);}
+.answer-input-h{width:90px;height:72px;border:3px solid var(--border);border-radius:14px;font-size:34px;font-weight:900;text-align:center;font-family:'Baloo 2',sans-serif;background:#fff;outline:none;transition:all .2s;-webkit-appearance:none;}
+.answer-input-h:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(108,92,231,0.2);}
+.answer-input-h.correct{border-color:var(--green);background:var(--green-light);color:var(--green);}
+.answer-input-h.wrong{border-color:var(--red);background:var(--red-light);color:var(--red);}
+
+.result-icon{font-size:48px;margin-top:12px;text-align:center;min-height:56px;}
+.next-btn-wrap{display:flex;justify-content:center;margin-top:16px;}
+
+/* === SONUÇ === */
+.result-screen{max-width:100%;margin:0 auto;text-align:center;}
+.result-big-icon{font-size:64px;margin-bottom:12px;}
+.result-title{font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;margin-bottom:6px;}
+.result-score-circle{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#a29bfe);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto;color:#fff;box-shadow:0 8px 32px rgba(108,92,231,0.4);}
+.result-score-num{font-size:36px;font-weight:900;font-family:'Baloo 2',sans-serif;line-height:1;}
+.result-score-label{font-size:12px;opacity:.85;font-weight:600;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;}
+.result-stat{padding:14px 8px;background:#fff;border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);}
+.result-stat-val{font-size:20px;font-weight:900;font-family:'Baloo 2',sans-serif;}
+.result-stat-label{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:3px;}
+.stars-row{display:flex;gap:8px;justify-content:center;font-size:32px;margin:12px 0;}
+.award-earned{background:linear-gradient(135deg,#FFD700,#FFA500);border-radius:var(--radius);padding:16px;color:#fff;margin:14px 0;text-align:center;}
+.answer-review{margin-top:16px;text-align:left;}
+.review-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);margin-bottom:6px;font-weight:700;font-size:14px;}
+.review-item.ok{background:var(--green-light);}
+.review-item.fail{background:var(--red-light);}
+.review-icon{font-size:16px;width:24px;text-align:center;}
+
+/* === PDF === */
+.pdf-setup{display:grid;grid-template-columns:1fr;gap:16px;max-width:100%;margin:0 auto;}
+.pdf-preview-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;border:3px dashed var(--border);}
+.pdf-page-mock{width:200px;height:280px;background:#fff;border:2px solid var(--border);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.1);padding:16px;display:flex;flex-direction:column;gap:8px;}
+.pdf-mock-row{display:flex;gap:8px;}
+.pdf-mock-box{flex:1;height:40px;background:var(--bg);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text-muted);font-weight:700;}
+.pdf-mock-line{height:1px;background:var(--border);margin:4px 0;}
+
+/* === RAPOR === */
+.report-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.student-list{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);}
+.student-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;margin-bottom:4px;}
+.student-item:hover,.student-item.active{background:var(--purple-xlight);}
+.student-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#a29bfe);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;flex-shrink:0;}
+.student-name{font-weight:700;font-size:14px;}
+.student-grade{font-size:12px;color:var(--text-muted);}
+.report-detail{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);}
+.op-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;}
+.op-card{border-radius:var(--radius-sm);padding:18px;text-align:center;}
+.op-card.plus{background:var(--blue-light);}
+.op-card.minus{background:#FFF3E0;}
+.op-card.mult{background:var(--purple-xlight);}
+.op-card.div{background:var(--green-light);}
+.op-card-sym{font-size:28px;font-weight:900;font-family:'Baloo 2',sans-serif;margin-bottom:6px;}
+.op-card-pct{font-size:20px;font-weight:800;font-family:'Baloo 2',sans-serif;}
+.op-card-label{font-size:11px;color:var(--text-muted);font-weight:600;}
+.progress-bar-wrap{margin-bottom:12px;}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;}
+.progress-bar{height:10px;background:var(--bg);border-radius:50px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:50px;transition:width .6s;}
+.fill-purple{background:var(--purple);}
+.fill-green{background:var(--green);}
+.fill-blue{background:var(--blue);}
+.fill-red{background:var(--red);}
+
+/* === ÖDÜLLER === */
+.awards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.award-card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);text-align:center;border:2px solid transparent;transition:all .2s;}
+.award-card.earned{border-color:var(--gold);box-shadow:0 4px 20px rgba(255,215,0,0.3);}
+.award-card.locked{opacity:.5;filter:grayscale(1);}
+.award-emoji{font-size:44px;margin-bottom:10px;}
+.award-title{font-weight:800;font-size:14px;margin-bottom:4px;}
+.award-desc{font-size:12px;color:var(--text-muted);}
+
+/* === AYARLAR / KULLANICI YÖNETİMİ === */
+.users-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.user-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);text-align:center;}
+.user-avatar-big{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#a29bfe);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:26px;margin:0 auto 14px;}
+.user-name{font-weight:800;font-size:17px;margin-bottom:4px;}
+.user-role{font-size:12px;color:var(--text-muted);font-weight:600;}
+.user-stars{font-size:14px;margin-top:8px;}
+
+/* === MODAL === */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:0;}
+.modal-overlay.hidden{display:none;}
+.modal-box{background:#fff;border-radius:var(--radius) var(--radius) 0 0;padding:24px 20px 36px;max-width:100%;width:100%;box-shadow:0 -8px 40px rgba(0,0,0,0.2);position:relative;max-height:90vh;overflow-y:auto;}
+.modal-close{position:absolute;top:16px;right:20px;font-size:22px;cursor:pointer;color:var(--text-muted);}
+.modal-title{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;margin-bottom:20px;}
+.form-group{margin-bottom:16px;}
+.form-label{font-weight:700;font-size:13px;margin-bottom:6px;display:block;color:var(--text-muted);}
+.form-input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:'Nunito',sans-serif;font-size:15px;font-weight:600;outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--purple);}
+.form-select{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:'Nunito',sans-serif;font-size:15px;font-weight:600;outline:none;background:#fff;}
+
+/* === ZAMAN YARIŞI === */
+.tq-timer-ring{position:relative;display:inline-block;}
+.tq-timer-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:900;color:#E91E63;}
+.tq-scorebar{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.tq-correct-badge{background:var(--green-light);color:var(--green);padding:6px 14px;border-radius:50px;font-weight:800;font-size:15px;}
+.tq-wrong-badge{background:var(--red-light);color:var(--red);padding:6px 14px;border-radius:50px;font-weight:800;font-size:15px;}
+.tq-qnum-badge{background:var(--purple-xlight);color:var(--purple);padding:6px 14px;border-radius:50px;font-weight:800;font-size:15px;}
+
+.back-btn{width:40px;height:40px;border-radius:12px;border:2px solid var(--border);background:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text);flex-shrink:0;}
+.settings-section{background:#fff;border-radius:18px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 12px rgba(108,92,231,0.07);}
+.settings-section-title{font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;padding:14px 16px 8px;}
+.settings-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--bg);cursor:pointer;}
+.settings-item:last-child{border-bottom:none;}
+.settings-item-icon{font-size:22px;width:36px;text-align:center;}
+.settings-item-info{flex:1;}
+.settings-item-label{font-size:15px;font-weight:700;color:var(--text);}
+.settings-item-sub{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.settings-item-arrow{font-size:20px;color:var(--text-muted);}
+.settings-lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 16px;}
+.lang-opt{padding:8px 6px;border-radius:10px;border:2px solid var(--border);background:#fff;cursor:pointer;text-align:center;font-size:12px;font-weight:700;color:var(--text-muted);transition:all .15s;}
+.lang-opt.active{border-color:var(--purple);background:var(--purple-xlight);color:var(--purple);}
+.settings-theme-row{display:flex;gap:12px;padding:0 16px 16px;}
+.theme-opt{flex:1;padding:14px;border-radius:14px;border:2px solid var(--border);background:#fff;cursor:pointer;text-align:center;transition:all .15s;}
+.theme-opt.active{border-color:var(--purple);background:var(--purple-xlight);}
+
+/* === KAYIT EKRANI === */
+.register-overlay{position:fixed;inset:0;background:linear-gradient(135deg,#6C5CE7 0%,#a29bfe 100%);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;}
+.register-overlay.hidden{display:none;}
+.register-box{background:#fff;border-radius:24px;padding:32px 24px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;}
+.register-logo{text-align:center;margin-bottom:20px;}
+.register-logo-icon{width:64px;height:64px;background:linear-gradient(135deg,#6C5CE7,#a29bfe);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px;}
+.register-title{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:900;color:var(--text);text-align:center;margin-bottom:4px;}
+.register-sub{font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:20px;}
+.register-form .form-group{margin-bottom:14px;}
+.register-form .form-label{font-weight:800;font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:block;}
+.register-form .form-input{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:12px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:600;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.register-form .form-input:focus{border-color:var(--purple);}
+.register-btn{width:100%;padding:16px;background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px;min-height:52px;}
+.register-btn:active{opacity:.9;}
+.register-required{color:var(--red);font-size:11px;margin-top:4px;display:none;}
+
+/* === TEMA KARTLARı === */
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 16px;}
+.theme-card{text-align:center;cursor:pointer;border-radius:12px;padding:10px 6px;border:2px solid transparent;transition:all .2s;}
+.theme-card.active{border-color:var(--purple);background:var(--purple-xlight);}
+.theme-card:active{transform:scale(0.95);}
+.theme-preview{width:100%;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;}
+.theme-name{font-size:11px;font-weight:700;color:var(--text);}
+
+/* === ANIMASYONLAR === */
+@keyframes popIn{0%{transform:scale(0.7);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.pop-in{animation:popIn .35s ease;}
+.shake{animation:shake .4s ease;}
+.slide-up{animation:slideUp .3s ease;}
+
+/* === FLOATING DECOR === */
+.decor-circle{position:fixed;border-radius:50%;opacity:.07;pointer-events:none;z-index:0;}
+
+/* === PRINT === */
+@media print{
+  body > *:not(#printContainer){display:none!important;}
+  #printContainer{
+    display:block!important;
+    position:fixed!important;
+    left:0!important;
+    top:0!important;
+    width:100%!important;
+    visibility:visible!important;
+  }
+}
+
+/* === RESPONSIVE - tablet ve üstü === */
+@media(min-width:768px){
+  .main-nav{position:sticky;top:60px;bottom:auto;border-top:none;border-bottom:2px solid var(--border);flex-direction:row;height:auto;padding:0 24px;}
+  .nav-item{flex-direction:row;font-size:14px;padding:14px 18px;border-top:none;border-bottom:3px solid transparent;gap:8px;}
+  .nav-item.active{border-bottom-color:var(--purple);border-top:none;background:transparent;}
+  .nav-item .nav-label{font-size:14px;}
+  .page-content{padding:24px;padding-bottom:24px;}
+  .stats-row{grid-template-columns:repeat(4,1fr);}
+  .quick-start-grid{grid-template-columns:repeat(4,1fr);}
+  .dashboard-grid{grid-template-columns:1fr 1fr;}
+  .pdf-setup{grid-template-columns:1fr 1fr;}
+  .awards-grid{grid-template-columns:repeat(4,1fr);}
+  .users-grid{grid-template-columns:repeat(3,1fr);}
+  .screen.active{top:64px;bottom:50px;}
+  .modal-overlay{align-items:center;padding:20px;}
+  .modal-box{border-radius:var(--radius);max-width:480px;padding:36px;}
+  .logo-sub{display:none;}
+}
+
+/* Print area */
+#printArea{display:none;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<!-- PRINT CONTAINER -->
+<div id="printContainer" style="display:none;"></div>
+
+<!-- KAYIT EKRANI -->
+<div class="register-overlay" id="registerOverlay">
+  <div class="register-box">
+    <div class="register-logo">
+      <div class="register-logo-icon">🧮</div>
+      <div class="register-title">Arithma-Matematik PDF</div>
+      <div class="register-sub">Başlamak için kayıt olun</div>
+    </div>
+    <div class="register-form">
+      <div class="form-group">
+        <label class="form-label">Ad Soyad *</label>
+        <input class="form-input" id="regName" type="text" placeholder="Adınız Soyadınız" autocomplete="name">
+        <div class="register-required" id="regNameErr">Ad Soyad zorunludur</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-posta *</label>
+        <input class="form-input" id="regEmail" type="email" placeholder="ornek@email.com" autocomplete="email">
+        <div class="register-required" id="regEmailErr">Geçerli bir e-posta girin</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Telefon *</label>
+        <input class="form-input" id="regPhone" type="tel" placeholder="05XX XXX XX XX" autocomplete="tel">
+        <div class="register-required" id="regPhoneErr">Telefon numarası zorunludur</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Doğum Tarihi</label>
+        <input class="form-input" id="regBirth" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Şehir</label>
+        <input class="form-input" id="regCity" type="text" placeholder="İstanbul">
+      </div>
+      <button class="register-btn" onclick="completeRegister()">🚀 Başla</button>
+    </div>
+  </div>
+</div>
+
+<header class="app-header">
+  <div class="logo">
+    <div class="logo-icon">🧮</div>
+    <div class="logo-text">Arithma-Matematik PDF</div>
+  </div>
+  <div id="currentUserName" style="display:none;"></div>
+</header>
+<nav class="main-nav" id="mainNav">
+  <div class="nav-item active" onclick="showScreen('dashboard')" data-screen="dashboard"><span class="nav-icon">🏠</span><span class="nav-label">Ana Sayfa</span></div>
+  <div class="nav-item" onclick="showScreen('settings')" data-screen="settings"><span class="nav-icon">⚙️</span><span class="nav-label">Ayarlar</span></div>
+</nav>
+
+<!-- ZAMAN YARIŞI EKRANI -->
+<div id="dashboard" class="screen active">
+  <div class="page-content">
+    <div class="welcome-banner">
+      <div class="welcome-title" id="welcomeTitle">👋 Merhaba!</div>
+      <div class="welcome-sub" id="welcomeSub">Bugün matematik pratiği yapmaya hazır mısın?</div>
+    </div>
+    <div class="home-grid">
+      <div class="home-card-v" onclick="showScreen('practice')">
+        <div class="home-card-v-icon" style="background:linear-gradient(135deg,#6C5CE7,#a29bfe)">➕</div>
+        <div class="home-card-v-info">
+          <div class="home-card-v-label">Matematik Pratiği</div>
+          <div class="home-card-v-sub">Toplama · Çıkarma · Çarpma · Bölme</div>
+        </div>
+        <div class="home-card-v-pts" id="hcPts1" style="background:#6C5CE7;">0 ⭐</div>
+        <div class="home-card-v-arrow">›</div>
+      </div>
+      <div class="home-card-v" onclick="showScreen('pdf')">
+        <div class="home-card-v-icon" style="background:linear-gradient(135deg,#4DA3FF,#a8d1ff)">📄</div>
+        <div class="home-card-v-info">
+          <div class="home-card-v-label">Çalışma Kağıdı</div>
+          <div class="home-card-v-sub">PDF oluştur ve indir</div>
+        </div>
+        <div class="home-card-v-pts" style="background:#4DA3FF;">PDF</div>
+        <div class="home-card-v-arrow">›</div>
+      </div>
+      <div class="home-card-v" onclick="showScreen('timequiz')">
+        <div class="home-card-v-icon" style="background:linear-gradient(135deg,#E91E63,#f48fb1)">⏱</div>
+        <div class="home-card-v-info">
+          <div class="home-card-v-label">Zaman Yarışı</div>
+          <div class="home-card-v-sub">60 sn · 120 sn · Hızlı çöz!</div>
+        </div>
+        <div class="home-card-v-pts" style="background:#E91E63;">⚡ Yeni</div>
+        <div class="home-card-v-arrow">›</div>
+      </div>
+      <div class="home-card-v" onclick="showScreen('report')">
+        <div class="home-card-v-icon" style="background:linear-gradient(135deg,#00C853,#69f0ae)">📊</div>
+        <div class="home-card-v-info">
+          <div class="home-card-v-label">Raporlar</div>
+          <div class="home-card-v-sub">İlerleme ve istatistikler</div>
+        </div>
+        <div class="home-card-v-pts" id="hcPts3" style="background:#00C853;">0 📊</div>
+        <div class="home-card-v-arrow">›</div>
+      </div>
+      <div class="home-card-v" onclick="showScreen('awards')">
+        <div class="home-card-v-icon" style="background:linear-gradient(135deg,#FFD700,#FFA500)">🏆</div>
+        <div class="home-card-v-info">
+          <div class="home-card-v-label">Ödüller</div>
+          <div class="home-card-v-sub">Başarılar ve rozetler</div>
+        </div>
+        <div class="home-card-v-pts" id="hcPts4" style="background:#FFD700;color:#333;">0 🏆</div>
+        <div class="home-card-v-arrow">›</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="timequiz" class="screen">
+  <div class="page-content">
+    <div id="tqSetup">
+      <div class="card practice-setup">
+        <div class="section-title">⏱ Zaman Yarışı</div>
+        <div class="setup-step">
+          <div class="setup-label">İşlem Türü</div>
+          <div class="option-group" id="tqOpGroup">
+            <button class="opt-btn selected" data-val="toplama" onclick="selectOpt(this,'tqOp')">➕ Toplama</button>
+            <button class="opt-btn" data-val="cikarma" onclick="selectOpt(this,'tqOp')">➖ Çıkarma</button>
+            <button class="opt-btn" data-val="carpma" onclick="selectOpt(this,'tqOp')">✖️ Çarpma</button>
+            <button class="opt-btn" data-val="bolme" onclick="selectOpt(this,'tqOp')">➗ Bölme</button>
+            <button class="opt-btn" data-val="karisik" onclick="selectOpt(this,'tqOp')">🔀 Karışık</button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label">Zorluk Seviyesi</div>
+          <div class="option-group" id="tqLvlGroup">
+            <button class="opt-btn selected" data-val="kolay" onclick="selectOpt(this,'tqLvl')">🟢 Kolay</button>
+            <button class="opt-btn" data-val="orta" onclick="selectOpt(this,'tqLvl')">🟡 Orta</button>
+            <button class="opt-btn" data-val="zor" onclick="selectOpt(this,'tqLvl')">🔴 Zor</button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label">Süre</div>
+          <div class="option-group" id="tqTimeGroup">
+            <button class="opt-btn selected" data-val="60" onclick="selectOpt(this,'tqTime')">⏱ 60 saniye</button>
+            <button class="opt-btn" data-val="120" onclick="selectOpt(this,'tqTime')">⏱ 120 saniye</button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label">Soru Sayısı (Max)</div>
+          <div class="option-group" id="tqCountGroup">
+            <button class="opt-btn selected" data-val="20" onclick="selectOpt(this,'tqCount')">20</button>
+            <button class="opt-btn" data-val="30" onclick="selectOpt(this,'tqCount')">30</button>
+            <button class="opt-btn" data-val="50" onclick="selectOpt(this,'tqCount')">50</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <button class="btn btn-secondary" style="flex:1;justify-content:center;min-height:52px;" onclick="showScreen('dashboard')">← Geri</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;font-size:16px;min-height:52px;background:linear-gradient(135deg,#E91E63,#f48fb1);" onclick="startTimeQuiz()">⚡ Yarışı Başlat</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tqScreen" class="hidden">
+      <!-- Üst bar: geri + çıkış -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <button class="btn btn-secondary btn-sm" onclick="tqQuit()">← Çıkış</button>
+        <span style="font-weight:800;color:var(--text-muted);font-size:13px;">Zaman Yarışı</span>
+        <div style="width:60px;"></div>
+      </div>
+      <!-- Geri sayım çemberi -->
+      <div style="text-align:center;margin-bottom:16px;">
+        <div class="tq-timer-ring">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#EDE9FF" stroke-width="8"/>
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#E91E63" stroke-width="8"
+              stroke-dasharray="276.5" id="tqTimerCircle" stroke-dashoffset="0"
+              stroke-linecap="round" transform="rotate(-90 50 50)"/>
+          </svg>
+          <div class="tq-timer-text" id="tqTimerText">60</div>
+        </div>
+        <div class="tq-scorebar">
+          <span class="tq-correct-badge">✅ <span id="tqCorrectCount">0</span></span>
+          <span class="tq-wrong-badge">❌ <span id="tqWrongCount">0</span></span>
+          <span class="tq-qnum-badge">📝 <span id="tqQNum">1</span>/<span id="tqQTotal">20</span></span>
+        </div>
+      </div>
+      <div id="tqQuestionArea"></div>
+      <div id="tqNextWrap" style="display:none;justify-content:center;margin-top:16px;">
+        <button class="btn btn-primary" style="min-width:160px;min-height:52px;font-size:16px;background:linear-gradient(135deg,#E91E63,#f48fb1);" onclick="tqNext()">Sonraki →</button>
+      </div>
+    </div>
+
+    <div id="tqResult" class="hidden">
+      <div class="result-screen card slide-up" style="text-align:center;">
+        <div style="font-size:64px;margin-bottom:12px;" id="tqResultIcon">⏱</div>
+        <div style="font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;margin-bottom:6px;" id="tqResultTitle">Süre Doldu!</div>
+        <div class="result-score-circle" style="background:linear-gradient(135deg,#E91E63,#f48fb1);">
+          <div class="result-score-num" id="tqPct">0%</div>
+          <div class="result-score-label">Başarı</div>
+        </div>
+        <div class="stars-row" id="tqStars"></div>
+        <div class="result-stats">
+          <div class="result-stat"><div class="result-stat-val" id="tqResC" style="color:var(--green)">0</div><div class="result-stat-label">Doğru</div></div>
+          <div class="result-stat"><div class="result-stat-val" id="tqResW" style="color:var(--red)">0</div><div class="result-stat-label">Yanlış</div></div>
+          <div class="result-stat"><div class="result-stat-val" id="tqResSpd">0</div><div class="result-stat-label">Soru/dak</div></div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="background:linear-gradient(135deg,#E91E63,#f48fb1);" onclick="restartTQ()">🔄 Tekrar</button>
+          <button class="btn btn-secondary" onclick="showScreen('dashboard')">🏠 Ana Sayfa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRATİK EKRANI -->
+<div id="practice" class="screen">
+  <div class="page-content">
+    <div id="practiceSetup">
+      <div class="card practice-setup">
+        <div class="section-title">✏️ <span data-i18n="setup_title">Pratik Ayarları</span></div>
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="setup_op">İşlem Türü</div>
+          <div class="option-group" id="opGroup">
+            <button class="opt-btn selected" data-val="toplama" onclick="selectOpt(this,'op')">➕ <span data-i18n="op_add">Toplama</span></button>
+            <button class="opt-btn" data-val="cikarma" onclick="selectOpt(this,'op')">➖ <span data-i18n="op_sub">Çıkarma</span></button>
+            <button class="opt-btn" data-val="carpma" onclick="selectOpt(this,'op')">✖️ <span data-i18n="op_mul">Çarpma</span></button>
+            <button class="opt-btn" data-val="bolme" onclick="selectOpt(this,'op')">➗ <span data-i18n="op_div">Bölme</span></button>
+            <button class="opt-btn" data-val="karisik" onclick="selectOpt(this,'op')">🔀 <span data-i18n="op_mix">Karışık</span></button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="setup_level">Zorluk Seviyesi</div>
+          <div class="option-group" id="lvlGroup">
+            <button class="opt-btn selected" data-val="kolay" onclick="selectOpt(this,'lvl')">🟢 <span data-i18n="level_easy">Kolay</span></button>
+            <button class="opt-btn" data-val="orta" onclick="selectOpt(this,'lvl')">🟡 <span data-i18n="level_med">Orta</span></button>
+            <button class="opt-btn" data-val="zor" onclick="selectOpt(this,'lvl')">🔴 <span data-i18n="level_hard">Zor</span></button>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="setup_count">Soru Sayısı</div>
+          <div class="option-group" id="countGroup">
+            <button class="opt-btn selected" data-val="10" onclick="selectOpt(this,'count')">10</button>
+            <button class="opt-btn" data-val="20" onclick="selectOpt(this,'count')">20</button>
+            <button class="opt-btn" data-val="30" onclick="selectOpt(this,'count')">30</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <button class="btn btn-secondary" style="flex:1;justify-content:center;min-height:52px;" onclick="showScreen('dashboard')">← Geri</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;font-size:16px;min-height:52px;" onclick="startQuiz()">🚀 <span data-i18n="start_btn">Başla</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizScreen" class="hidden">
+      <div class="quiz-header">
+        <div class="timer-badge">⏱ <span id="timerDisplay">0:00</span></div>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+          <div class="quiz-counter"><span id="quizCurrent">1</span> / <span id="quizTotal">10</span></div>
+        </div>
+        <div class="score-live">✅ <span id="liveScore">0</span></div>
+        <button class="btn btn-secondary btn-sm" style="margin-left:12px;" onclick="endQuiz()" data-i18n="quit_btn">Çıkış</button>
+      </div>
+      <div id="questionArea"></div>
+      <div class="next-btn-wrap" id="nextBtnWrap" style="display:none;">
+        <button class="btn btn-primary" style="min-width:160px;min-height:52px;font-size:16px;" onclick="nextQuestion()" data-i18n="next_btn">Sonraki →</button>
+      </div>
+    </div>
+
+    <div id="resultScreen" class="hidden">
+      <div class="result-screen card slide-up">
+        <div class="result-big-icon" id="resultIcon">🎉</div>
+        <div class="result-title" id="resultTitle">Harika İş!</div>
+        <div class="result-score-circle">
+          <div class="result-score-num" id="resultPct">0%</div>
+          <div class="result-score-label" data-i18n="score_label">Başarı</div>
+        </div>
+        <div class="stars-row" id="starsRow"></div>
+        <div id="awardEarned" class="award-earned hidden"></div>
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="result-stat-val" id="resCorrect" style="color:var(--green)">0</div>
+            <div class="result-stat-label" data-i18n="stat_correct">Doğru</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-val" id="resWrong" style="color:var(--red)">0</div>
+            <div class="result-stat-label" data-i18n="stat_wrong">Yanlış</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-val" id="resTime">0s</div>
+            <div class="result-stat-label" data-i18n="stat_time">Süre</div>
+          </div>
+        </div>
+        <div class="answer-review" id="answerReview"></div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartSame()">🔄 Tekrar</button>
+          <button class="btn btn-secondary" onclick="showScreen('practice')">← Geri</button>
+          <button class="btn btn-secondary" onclick="showScreen('dashboard')">🏠 Ana Sayfa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF EKRANI -->
+<div id="pdf" class="screen">
+  <div class="page-content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <button class="back-btn" onclick="showScreen('dashboard')">←</button>
+      <div class="section-title" style="margin:0;">📄 PDF Çalışma Kağıdı</div>
+    </div>
+    <div class="pdf-setup">
+      <div class="card">
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="setup_op">İşlem Türü</div>
+          <div class="option-group">
+            <button class="opt-btn selected" data-val="toplama" onclick="selectOpt(this,'pdfOp')">➕</button>
+            <button class="opt-btn" data-val="cikarma" onclick="selectOpt(this,'pdfOp')">➖</button>
+            <button class="opt-btn" data-val="carpma" onclick="selectOpt(this,'pdfOp')">✖️</button>
+            <button class="opt-btn" data-val="bolme" onclick="selectOpt(this,'pdfOp')">➗</button>
+            <button class="opt-btn" data-val="karisik" onclick="selectOpt(this,'pdfOp')">🔀</button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="setup_level">Zorluk</div>
+          <div class="option-group">
+            <button class="opt-btn selected" data-val="kolay" onclick="selectOpt(this,'pdfLvl')">🟢 <span data-i18n="level_easy">Kolay</span></button>
+            <button class="opt-btn" data-val="orta" onclick="selectOpt(this,'pdfLvl')">🟡 <span data-i18n="level_med">Orta</span></button>
+            <button class="opt-btn" data-val="zor" onclick="selectOpt(this,'pdfLvl')">🔴 <span data-i18n="level_hard">Zor</span></button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="pdf_count">Soru Sayısı</div>
+          <div class="option-group">
+            <button class="opt-btn selected" data-val="20" onclick="selectOpt(this,'pdfCount')">20</button>
+            <button class="opt-btn" data-val="40" onclick="selectOpt(this,'pdfCount')">40</button>
+            <button class="opt-btn" data-val="60" onclick="selectOpt(this,'pdfCount')">60</button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="setup_style">Düzenleme</div>
+          <div class="option-group">
+            <button class="opt-btn selected" data-val="dikey" onclick="selectOpt(this,'pdfStyle')">⬇️ <span data-i18n="style_vert">Alt Alta</span></button>
+            <button class="opt-btn" data-val="yatay" onclick="selectOpt(this,'pdfStyle')">➡️ <span data-i18n="style_horiz">Yan Yana</span></button>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="pdf_title_label">Sayfa Başlığı</div>
+          <input class="form-input" id="pdfTitle" value="Matematik Çalışma Kağıdı" placeholder="Başlık girin">
+        </div>
+        <div class="setup-step">
+          <div class="setup-label" data-i18n="pdf_name_label">Öğrenci Adı</div>
+          <input class="form-input" id="pdfStudentName" placeholder="Öğrenci Adı (opsiyonel)">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <button class="btn btn-primary" style="flex:1;justify-content:center;font-size:15px;min-height:52px;" onclick="generatePDF('print')" id="pdfBtnPrint">
+            🖨️ Oluştur ve Yazdır
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- RAPOR EKRANI -->
+<div id="report" class="screen">
+  <div class="page-content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <button class="back-btn" onclick="showScreen('dashboard')">←</button>
+      <div class="section-title" style="margin:0;">📊 Raporlar</div>
+    </div>
+    <div id="reportDetail">
+      <div style="text-align:center;color:var(--text-muted);padding:40px;">Yükleniyor...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ÖDÜLLER EKRANI -->
+<div id="awards" class="screen">
+  <div class="page-content">
+    <div class="section-title">🏆 <span data-i18n="awards_title">Ödüller ve Başarımlar</span></div>
+    <div class="awards-grid" id="awardsGrid"></div>
+  </div>
+</div>
+
+<!-- AYARLAR -->
+<div id="settings" class="screen">
+  <div class="page-content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button class="back-btn" onclick="showScreen('dashboard')">←</button>
+      <div class="section-title" style="margin:0;">⚙️ Ayarlar</div>
+    </div>
+
+    <!-- Profil -->
+    <div class="settings-section">
+      <div class="settings-section-title">👤 Profil Bilgileri</div>
+      <div class="settings-item" onclick="showModal('editUserModal')">
+        <span class="settings-item-icon">👤</span>
+        <div class="settings-item-info">
+          <div class="settings-item-label">Kullanıcı Bilgileri</div>
+          <div class="settings-item-sub" id="settingsUserSub">Ad, kullanıcı adı, e-posta</div>
+        </div>
+        <span class="settings-item-arrow">›</span>
+      </div>
+    </div>
+
+    <!-- Dil -->
+    <div class="settings-section">
+      <div class="settings-section-title">🌍 Dil / Language</div>
+      <div class="settings-lang-grid" id="langGrid"></div>
+    </div>
+
+    <!-- Tema -->
+    <div class="settings-section">
+      <div class="settings-section-title">🎨 Tema Seç</div>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+
+    <!-- Hakkında -->
+    <div class="settings-section">
+      <div class="settings-section-title">ℹ️ Hakkında</div>
+      <div class="settings-item">
+        <span class="settings-item-icon">🧮</span>
+        <div class="settings-item-info">
+          <div class="settings-item-label">Arithma-Matematik PDF</div>
+          <div class="settings-item-sub">Versiyon 1.0</div>
+        </div>
+      </div>
+      <div class="settings-item">
+        <span class="settings-item-icon">📧</span>
+        <div class="settings-item-info">
+          <div class="settings-item-label">İletişim</div>
+          <div class="settings-item-sub">destek@aritma.com</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Veriyi Sıfırla -->
+    <div class="settings-section">
+      <div class="settings-section-title">⚠️ Tehlikeli Alan</div>
+      <button class="btn" style="width:100%;justify-content:center;background:var(--red-light);color:var(--red);min-height:48px;border-radius:14px;font-size:14px;" onclick="resetData()">
+        🗑️ Tüm Verileri Sıfırla
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- KULLANICILAR -->
+<div id="users" class="screen">
+  <div class="page-content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <div class="section-title">👤 Profil</div>
+    </div>
+    <div class="users-grid" id="usersGrid"></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay hidden" id="editUserModal">
+  <div class="modal-box">
+    <span class="modal-close" onclick="closeModal('editUserModal')">✕</span>
+    <div class="modal-title">👤 Profilim</div>
+    <div class="form-group">
+      <label class="form-label">Ad</label>
+      <input class="form-input" id="editFirstName" placeholder="Adınız">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Soyad</label>
+      <input class="form-input" id="editLastName" placeholder="Soyadınız">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kullanıcı Adı</label>
+      <input class="form-input" id="editUsername" placeholder="kullanici_adi">
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-posta</label>
+      <input class="form-input" id="editEmail" type="email" placeholder="ornek@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Telefon</label>
+      <input class="form-input" id="editPhone" type="tel" placeholder="05XX XXX XX XX">
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;min-height:52px;" onclick="saveEditUser()">💾 Kaydet</button>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="addUserModal">
+  <div class="modal-box">
+    <span class="modal-close" onclick="closeModal('addUserModal')">✕</span>
+    <div class="modal-title" data-i18n="add_user">Kullanıcı Ekle</div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="name_label">Ad Soyad</label>
+      <input class="form-input" id="newUserName" placeholder="Örn: Ahmet Yılmaz">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="role_label">Rol</label>
+      <select class="form-select" id="newUserRole">
+        <option value="ogrenci" data-i18n="role_student">Öğrenci</option>
+        <option value="veli" data-i18n="role_parent">Veli</option>
+        <option value="ogretmen" data-i18n="role_teacher">Öğretmen</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="class_label">Sınıf</label>
+      <select class="form-select" id="newUserClass">
+        <option>1. Sınıf</option>
+        <option>2. Sınıf</option>
+        <option>3. Sınıf</option>
+        <option>4. Sınıf</option>
+        <option>5. Sınıf</option>
+        <option>6. Sınıf</option>
+        <option>7. Sınıf</option>
+        <option>8. Sınıf</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="addUser()" data-i18n="save_btn">Kaydet</button>
+  </div>
+</div>
+
+<!-- PRINT AREA -->
+<div id="printArea" style="display:none;"></div>
+
+<script>
+// ============================================================
+// ÇEVIRI SİSTEMİ
+// ============================================================
+const i18n = {
+  tr:{
+    nav_dashboard:'Ana Sayfa',nav_practice:'Pratik Yap',nav_pdf:'PDF Oluştur',
+    nav_report:'Raporlar',nav_awards:'Ödüller',nav_users:'Kullanıcılar',
+    stat_total:'Toplam Soru',stat_correct:'Doğru Cevap',stat_sessions:'Oturum',stat_stars:'Yıldız',
+    quick_start:'⚡ Hızlı Başlat',op_add:'Toplama',op_sub:'Çıkarma',op_mul:'Çarpma',
+    op_div:'Bölme',op_mix:'Karışık',level_easy:'Kolay',level_med:'Orta',level_hard:'Zor',
+    setup_title:'Pratik Ayarları',setup_op:'İşlem Türü',setup_level:'Zorluk Seviyesi',
+    setup_style:'Soru Stili',setup_count:'Soru Sayısı',
+    style_vert:'Alt Alta',style_horiz:'Yan Yana',start_btn:'Başla',
+    next_btn:'Sonraki →',quit_btn:'Çıkış',restart_btn:'🔄 Tekrar',
+    new_setup_btn:'🔄 Yeni Pratik',home_btn:'🏠 Ana Sayfa',
+    score_label:'Başarı',stat_wrong:'Yanlış',stat_time:'Süre',
+    pdf_title:'PDF Çalışma Kağıdı Oluştur',pdf_count:'Soru Sayısı',
+    pdf_title_label:'Sayfa Başlığı',pdf_name_label:'Öğrenci Adı',
+    generate_pdf:'PDF Oluştur ve İndir',preview:'Önizleme',
+    pdf_info:'Her sayfada 20 soru • Cevap anahtarı dahil',
+    report_title:'Öğrenci Raporları',students:'Öğrenciler',select_student:'Rapor görmek için bir öğrenci seçin',
+    awards_title:'Ödüller ve Başarımlar',users_title:'Kullanıcı Yönetimi',
+    add_user:'Kullanıcı Ekle',switch_user:'Kullanıcı Seç',name_label:'Ad Soyad',
+    role_label:'Rol',class_label:'Sınıf',save_btn:'Kaydet',
+    role_student:'Öğrenci',role_parent:'Veli',role_teacher:'Öğretmen',
+    recent_sessions:'Son Oturumlar',recent_awards:'Son Kazanılan Ödüller',
+    no_sessions:'Henüz oturum yok',no_awards:'Henüz ödül yok',
+    welcome:'Merhaba',welcome_sub:'Bugün matematik pratiği yapmaya hazır mısın?',
+    logo_sub:'Matematik Öğrenme Platformu',
+    result_excellent:'Mükemmel! 🎉',result_good:'Çok İyi! 👍',result_ok:'İyi! 😊',result_bad:'Daha Fazla Pratik Gerekiyor 💪',
+    carry_hint:'elde →',answer_key:'CEVAP ANAHTARI',page:'Sayfa',date:'Tarih',student:'Öğrenci',
+    op_plus:'Toplama',op_minus:'Çıkarma',op_times:'Çarpma',op_divide:'Bölme',
+    weakness:'Eksik Konular',strength:'Güçlü Konular',
+    session_history:'Oturum Geçmişi'
+  },
+  en:{
+    nav_dashboard:'Home',nav_practice:'Practice',nav_pdf:'Create PDF',
+    nav_report:'Reports',nav_awards:'Awards',nav_users:'Users',
+    stat_total:'Total Questions',stat_correct:'Correct Answers',stat_sessions:'Sessions',stat_stars:'Stars',
+    quick_start:'⚡ Quick Start',op_add:'Addition',op_sub:'Subtraction',op_mul:'Multiplication',
+    op_div:'Division',op_mix:'Mixed',level_easy:'Easy',level_med:'Medium',level_hard:'Hard',
+    setup_title:'Practice Settings',setup_op:'Operation Type',setup_level:'Difficulty Level',
+    setup_style:'Question Style',setup_count:'Number of Questions',
+    style_vert:'Vertical',style_horiz:'Horizontal',start_btn:'Start',
+    next_btn:'Next →',quit_btn:'Quit',restart_btn:'🔄 Retry',
+    new_setup_btn:'⚙️ New Setup',home_btn:'🏠 Home',
+    score_label:'Score',stat_wrong:'Wrong',stat_time:'Time',
+    pdf_title:'Create PDF Worksheet',pdf_count:'Number of Questions',
+    pdf_title_label:'Page Title',pdf_name_label:'Student Name',
+    generate_pdf:'Generate & Download PDF',preview:'Preview',
+    pdf_info:'20 questions per page • Answer key included',
+    report_title:'Student Reports',students:'Students',select_student:'Select a student to view report',
+    awards_title:'Awards & Achievements',users_title:'User Management',
+    add_user:'Add User',switch_user:'Select User',name_label:'Full Name',
+    role_label:'Role',class_label:'Grade',save_btn:'Save',
+    role_student:'Student',role_parent:'Parent',role_teacher:'Teacher',
+    recent_sessions:'Recent Sessions',recent_awards:'Recently Earned Awards',
+    no_sessions:'No sessions yet',no_awards:'No awards yet',
+    welcome:'Hello',welcome_sub:'Ready to practice math today?',
+    logo_sub:'Math Learning Platform',
+    result_excellent:'Excellent! 🎉',result_good:'Very Good! 👍',result_ok:'Good! 😊',result_bad:'More Practice Needed 💪',
+    carry_hint:'carry →',answer_key:'ANSWER KEY',page:'Page',date:'Date',student:'Student',
+    op_plus:'Addition',op_minus:'Subtraction',op_times:'Multiplication',op_divide:'Division',
+    weakness:'Weak Areas',strength:'Strong Areas',session_history:'Session History'
+  },
+  de:{
+    nav_dashboard:'Startseite',nav_practice:'Üben',nav_pdf:'PDF erstellen',
+    nav_report:'Berichte',nav_awards:'Auszeichnungen',nav_users:'Benutzer',
+    stat_total:'Gesamtfragen',stat_correct:'Richtige',stat_sessions:'Sitzungen',stat_stars:'Sterne',
+    quick_start:'⚡ Schnellstart',op_add:'Addition',op_sub:'Subtraktion',op_mul:'Multiplikation',
+    op_div:'Division',op_mix:'Gemischt',level_easy:'Leicht',level_med:'Mittel',level_hard:'Schwer',
+    setup_title:'Übungseinstellungen',setup_op:'Rechenart',setup_level:'Schwierigkeitsstufe',
+    setup_style:'Fragestil',setup_count:'Anzahl der Fragen',
+    style_vert:'Vertikal',style_horiz:'Horizontal',start_btn:'Starten',
+    next_btn:'Weiter →',quit_btn:'Beenden',restart_btn:'🔄 Wiederholen',
+    new_setup_btn:'⚙️ Neue Einrichtung',home_btn:'🏠 Startseite',
+    score_label:'Ergebnis',stat_wrong:'Falsch',stat_time:'Zeit',
+    pdf_title:'PDF Arbeitsblatt erstellen',pdf_count:'Anzahl der Fragen',
+    pdf_title_label:'Seitentitel',pdf_name_label:'Schülername',
+    generate_pdf:'PDF erstellen und herunterladen',preview:'Vorschau',
+    pdf_info:'20 Fragen pro Seite • Mit Lösungsschlüssel',
+    report_title:'Schülerberichte',students:'Schüler',select_student:'Wählen Sie einen Schüler',
+    awards_title:'Auszeichnungen',users_title:'Benutzerverwaltung',
+    add_user:'Benutzer hinzufügen',switch_user:'Benutzer wählen',name_label:'Vor- und Nachname',
+    role_label:'Rolle',class_label:'Klasse',save_btn:'Speichern',
+    role_student:'Schüler',role_parent:'Elternteil',role_teacher:'Lehrer',
+    recent_sessions:'Letzte Sitzungen',recent_awards:'Zuletzt verdiente Auszeichnungen',
+    no_sessions:'Noch keine Sitzungen',no_awards:'Noch keine Auszeichnungen',
+    welcome:'Hallo',welcome_sub:'Bereit zum Üben?',logo_sub:'Mathe-Lernplattform',
+    result_excellent:'Ausgezeichnet! 🎉',result_good:'Sehr gut! 👍',result_ok:'Gut! 😊',result_bad:'Mehr Übung nötig 💪',
+    carry_hint:'Übertrag →',answer_key:'LÖSUNGSSCHLÜSSEL',page:'Seite',date:'Datum',student:'Schüler',
+    op_plus:'Addition',op_minus:'Subtraktion',op_times:'Multiplikation',op_divide:'Division',
+    weakness:'Schwache Bereiche',strength:'Starke Bereiche',session_history:'Sitzungsverlauf'
+  },
+  fr:{
+    nav_dashboard:'Accueil',nav_practice:'Pratiquer',nav_pdf:'Créer PDF',
+    nav_report:'Rapports',nav_awards:'Récompenses',nav_users:'Utilisateurs',
+    stat_total:'Total questions',stat_correct:'Bonnes réponses',stat_sessions:'Sessions',stat_stars:'Étoiles',
+    quick_start:'⚡ Démarrage rapide',op_add:'Addition',op_sub:'Soustraction',op_mul:'Multiplication',
+    op_div:'Division',op_mix:'Mixte',level_easy:'Facile',level_med:'Moyen',level_hard:'Difficile',
+    setup_title:'Paramètres de pratique',setup_op:'Type d\'opération',setup_level:'Niveau de difficulté',
+    setup_style:'Style de question',setup_count:'Nombre de questions',
+    style_vert:'Vertical',style_horiz:'Horizontal',start_btn:'Commencer',
+    next_btn:'Suivant →',quit_btn:'Quitter',restart_btn:'🔄 Rejouer',
+    new_setup_btn:'⚙️ Nouveau réglage',home_btn:'🏠 Accueil',
+    score_label:'Score',stat_wrong:'Faux',stat_time:'Temps',
+    pdf_title:'Créer une feuille de travail PDF',pdf_count:'Nombre de questions',
+    pdf_title_label:'Titre de la page',pdf_name_label:'Nom de l\'élève',
+    generate_pdf:'Générer et télécharger le PDF',preview:'Aperçu',
+    pdf_info:'20 questions par page • Corrigé inclus',
+    report_title:'Rapports des élèves',students:'Élèves',select_student:'Sélectionnez un élève',
+    awards_title:'Récompenses',users_title:'Gestion des utilisateurs',
+    add_user:'Ajouter un utilisateur',switch_user:'Choisir un utilisateur',name_label:'Nom et prénom',
+    role_label:'Rôle',class_label:'Classe',save_btn:'Enregistrer',
+    role_student:'Élève',role_parent:'Parent',role_teacher:'Enseignant',
+    recent_sessions:'Sessions récentes',recent_awards:'Récompenses récentes',
+    no_sessions:'Pas encore de sessions',no_awards:'Pas encore de récompenses',
+    welcome:'Bonjour',welcome_sub:'Prêt à pratiquer les maths?',logo_sub:'Plateforme d\'apprentissage des maths',
+    result_excellent:'Excellent! 🎉',result_good:'Très bien! 👍',result_ok:'Bien! 😊',result_bad:'Plus de pratique nécessaire 💪',
+    carry_hint:'retenue →',answer_key:'CORRIGÉ',page:'Page',date:'Date',student:'Élève',
+    op_plus:'Addition',op_minus:'Soustraction',op_times:'Multiplication',op_divide:'Division',
+    weakness:'Points faibles',strength:'Points forts',session_history:'Historique des sessions'
+  },
+  es:{
+    nav_dashboard:'Inicio',nav_practice:'Practicar',nav_pdf:'Crear PDF',
+    nav_report:'Informes',nav_awards:'Premios',nav_users:'Usuarios',
+    stat_total:'Total preguntas',stat_correct:'Respuestas correctas',stat_sessions:'Sesiones',stat_stars:'Estrellas',
+    quick_start:'⚡ Inicio rápido',op_add:'Suma',op_sub:'Resta',op_mul:'Multiplicación',
+    op_div:'División',op_mix:'Mixto',level_easy:'Fácil',level_med:'Medio',level_hard:'Difícil',
+    setup_title:'Configuración de práctica',setup_op:'Tipo de operación',setup_level:'Nivel de dificultad',
+    setup_style:'Estilo de pregunta',setup_count:'Número de preguntas',
+    style_vert:'Vertical',style_horiz:'Horizontal',start_btn:'Comenzar',
+    next_btn:'Siguiente →',quit_btn:'Salir',restart_btn:'🔄 Repetir',
+    new_setup_btn:'⚙️ Nueva configuración',home_btn:'🏠 Inicio',
+    score_label:'Puntuación',stat_wrong:'Incorrectas',stat_time:'Tiempo',
+    pdf_title:'Crear hoja de trabajo PDF',pdf_count:'Número de preguntas',
+    pdf_title_label:'Título de página',pdf_name_label:'Nombre del estudiante',
+    generate_pdf:'Generar y descargar PDF',preview:'Vista previa',
+    pdf_info:'20 preguntas por página • Clave de respuestas incluida',
+    report_title:'Informes de estudiantes',students:'Estudiantes',select_student:'Selecciona un estudiante',
+    awards_title:'Premios y logros',users_title:'Gestión de usuarios',
+    add_user:'Añadir usuario',switch_user:'Seleccionar usuario',name_label:'Nombre completo',
+    role_label:'Rol',class_label:'Curso',save_btn:'Guardar',
+    role_student:'Estudiante',role_parent:'Padre/Madre',role_teacher:'Profesor',
+    recent_sessions:'Sesiones recientes',recent_awards:'Premios recientes',
+    no_sessions:'No hay sesiones aún',no_awards:'No hay premios aún',
+    welcome:'Hola',welcome_sub:'¿Listo para practicar matemáticas hoy?',logo_sub:'Plataforma de aprendizaje matemático',
+    result_excellent:'¡Excelente! 🎉',result_good:'¡Muy bien! 👍',result_ok:'¡Bien! 😊',result_bad:'Necesitas más práctica 💪',
+    carry_hint:'llevo →',answer_key:'CLAVE DE RESPUESTAS',page:'Página',date:'Fecha',student:'Estudiante',
+    op_plus:'Suma',op_minus:'Resta',op_times:'Multiplicación',op_divide:'División',
+    weakness:'Áreas débiles',strength:'Áreas fuertes',session_history:'Historial de sesiones'
+  },
+  pt:{nav_dashboard:'Início',nav_practice:'Praticar',nav_pdf:'Criar PDF',
+    nav_report:'Relatórios',nav_awards:'Prêmios',nav_users:'Usuários',
+    stat_total:'Total de perguntas',stat_correct:'Respostas certas',stat_sessions:'Sessões',stat_stars:'Estrelas',
+    quick_start:'⚡ Início rápido',op_add:'Adição',op_sub:'Subtração',op_mul:'Multiplicação',
+    op_div:'Divisão',op_mix:'Misto',level_easy:'Fácil',level_med:'Médio',level_hard:'Difícil',
+    setup_title:'Configurações de prática',setup_op:'Tipo de operação',setup_level:'Nível de dificuldade',
+    setup_style:'Estilo de pergunta',setup_count:'Número de perguntas',
+    style_vert:'Vertical',style_horiz:'Horizontal',start_btn:'Começar',
+    next_btn:'Próximo →',quit_btn:'Sair',restart_btn:'🔄 Repetir',
+    new_setup_btn:'⚙️ Nova configuração',home_btn:'🏠 Início',
+    score_label:'Pontuação',stat_wrong:'Erradas',stat_time:'Tempo',
+    pdf_title:'Criar folha de exercícios PDF',pdf_count:'Número de perguntas',
+    pdf_title_label:'Título da página',pdf_name_label:'Nome do aluno',
+    generate_pdf:'Gerar e baixar PDF',preview:'Visualizar',
+    pdf_info:'20 perguntas por página • Gabarito incluído',
+    report_title:'Relatórios de alunos',students:'Alunos',select_student:'Selecione um aluno',
+    awards_title:'Prêmios e conquistas',users_title:'Gerenciamento de usuários',
+    add_user:'Adicionar usuário',switch_user:'Selecionar usuário',name_label:'Nome completo',
+    role_label:'Função',class_label:'Série',save_btn:'Salvar',
+    role_student:'Aluno',role_parent:'Responsável',role_teacher:'Professor',
+    recent_sessions:'Sessões recentes',recent_awards:'Prêmios recentes',
+    no_sessions:'Ainda sem sessões',no_awards:'Ainda sem prêmios',
+    welcome:'Olá',welcome_sub:'Pronto para praticar matemática hoje?',logo_sub:'Plataforma de aprendizado matemático',
+    result_excellent:'Excelente! 🎉',result_good:'Muito bom! 👍',result_ok:'Bom! 😊',result_bad:'Precisa de mais prática 💪',
+    carry_hint:'reserva →',answer_key:'GABARITO',page:'Página',date:'Data',student:'Aluno',
+    op_plus:'Adição',op_minus:'Subtração',op_times:'Multiplicação',op_divide:'Divisão',
+    weakness:'Pontos fracos',strength:'Pontos fortes',session_history:'Histórico de sessões'
+  },
+  ar:{nav_dashboard:'الرئيسية',nav_practice:'تدرب',nav_pdf:'إنشاء PDF',
+    nav_report:'التقارير',nav_awards:'الجوائز',nav_users:'المستخدمون',
+    stat_total:'إجمالي الأسئلة',stat_correct:'الإجابات الصحيحة',stat_sessions:'الجلسات',stat_stars:'النجوم',
+    quick_start:'⚡ بداية سريعة',op_add:'الجمع',op_sub:'الطرح',op_mul:'الضرب',
+    op_div:'القسمة',op_mix:'مختلط',level_easy:'سهل',level_med:'متوسط',level_hard:'صعب',
+    setup_title:'إعدادات التدريب',setup_op:'نوع العملية',setup_level:'مستوى الصعوبة',
+    setup_style:'نمط السؤال',setup_count:'عدد الأسئلة',
+    style_vert:'عمودي',style_horiz:'أفقي',start_btn:'ابدأ',
+    next_btn:'التالي →',quit_btn:'خروج',restart_btn:'🔄 إعادة',
+    new_setup_btn:'⚙️ إعداد جديد',home_btn:'🏠 الرئيسية',
+    score_label:'النتيجة',stat_wrong:'خاطئ',stat_time:'الوقت',
+    pdf_title:'إنشاء ورقة عمل PDF',pdf_count:'عدد الأسئلة',
+    pdf_title_label:'عنوان الصفحة',pdf_name_label:'اسم الطالب',
+    generate_pdf:'إنشاء وتنزيل PDF',preview:'معاينة',
+    pdf_info:'20 سؤالاً في كل صفحة • مفتاح الإجابات مضمّن',
+    report_title:'تقارير الطلاب',students:'الطلاب',select_student:'اختر طالباً لعرض التقرير',
+    awards_title:'الجوائز والإنجازات',users_title:'إدارة المستخدمين',
+    add_user:'إضافة مستخدم',switch_user:'اختر مستخدماً',name_label:'الاسم الكامل',
+    role_label:'الدور',class_label:'الصف',save_btn:'حفظ',
+    role_student:'طالب',role_parent:'ولي الأمر',role_teacher:'معلم',
+    recent_sessions:'الجلسات الأخيرة',recent_awards:'آخر الجوائز المكتسبة',
+    no_sessions:'لا توجد جلسات بعد',no_awards:'لا توجد جوائز بعد',
+    welcome:'مرحباً',welcome_sub:'هل أنت مستعد لممارسة الرياضيات اليوم؟',logo_sub:'منصة تعلم الرياضيات',
+    result_excellent:'ممتاز! 🎉',result_good:'جيد جداً! 👍',result_ok:'جيد! 😊',result_bad:'تحتاج إلى مزيد من التدريب 💪',
+    carry_hint:'احمل →',answer_key:'مفتاح الإجابات',page:'صفحة',date:'التاريخ',student:'الطالب',
+    op_plus:'جمع',op_minus:'طرح',op_times:'ضرب',op_divide:'قسمة',
+    weakness:'نقاط الضعف',strength:'نقاط القوة',session_history:'سجل الجلسات'
+  },
+  it:{nav_dashboard:'Home',nav_practice:'Esercitati',nav_pdf:'Crea PDF',
+    nav_report:'Rapporti',nav_awards:'Premi',nav_users:'Utenti',
+    stat_total:'Domande totali',stat_correct:'Risposte corrette',stat_sessions:'Sessioni',stat_stars:'Stelle',
+    quick_start:'⚡ Avvio rapido',op_add:'Addizione',op_sub:'Sottrazione',op_mul:'Moltiplicazione',
+    op_div:'Divisione',op_mix:'Misto',level_easy:'Facile',level_med:'Medio',level_hard:'Difficile',
+    setup_title:'Impostazioni esercizi',setup_op:'Tipo di operazione',setup_level:'Livello di difficoltà',
+    setup_style:'Stile domanda',setup_count:'Numero di domande',
+    style_vert:'Verticale',style_horiz:'Orizzontale',start_btn:'Inizia',
+    next_btn:'Avanti →',quit_btn:'Esci',restart_btn:'🔄 Riprova',
+    new_setup_btn:'⚙️ Nuova configurazione',home_btn:'🏠 Home',
+    score_label:'Punteggio',stat_wrong:'Errate',stat_time:'Tempo',
+    pdf_title:'Crea foglio di lavoro PDF',pdf_count:'Numero di domande',
+    pdf_title_label:'Titolo pagina',pdf_name_label:'Nome studente',
+    generate_pdf:'Genera e scarica PDF',preview:'Anteprima',
+    pdf_info:'20 domande per pagina • Chiave delle risposte inclusa',
+    report_title:'Rapporti studenti',students:'Studenti',select_student:'Seleziona uno studente',
+    awards_title:'Premi e traguardi',users_title:'Gestione utenti',
+    add_user:'Aggiungi utente',switch_user:'Seleziona utente',name_label:'Nome e cognome',
+    role_label:'Ruolo',class_label:'Classe',save_btn:'Salva',
+    role_student:'Studente',role_parent:'Genitore',role_teacher:'Insegnante',
+    recent_sessions:'Sessioni recenti',recent_awards:'Premi recenti',
+    no_sessions:'Nessuna sessione ancora',no_awards:'Nessun premio ancora',
+    welcome:'Ciao',welcome_sub:'Pronto a esercitarti con la matematica oggi?',logo_sub:'Piattaforma di apprendimento matematico',
+    result_excellent:'Eccellente! 🎉',result_good:'Molto bene! 👍',result_ok:'Bene! 😊',result_bad:'Hai bisogno di più pratica 💪',
+    carry_hint:'riporto →',answer_key:'CHIAVE DELLE RISPOSTE',page:'Pagina',date:'Data',student:'Studente',
+    op_plus:'Addizione',op_minus:'Sottrazione',op_times:'Moltiplicazione',op_divide:'Divisione',
+    weakness:'Punti deboli',strength:'Punti di forza',session_history:'Cronologia sessioni'
+  },
+  ru:{nav_dashboard:'Главная',nav_practice:'Практика',nav_pdf:'Создать PDF',
+    nav_report:'Отчёты',nav_awards:'Награды',nav_users:'Пользователи',
+    stat_total:'Всего вопросов',stat_correct:'Правильных',stat_sessions:'Сессий',stat_stars:'Звёзды',
+    quick_start:'⚡ Быстрый старт',op_add:'Сложение',op_sub:'Вычитание',op_mul:'Умножение',
+    op_div:'Деление',op_mix:'Смешанный',level_easy:'Лёгкий',level_med:'Средний',level_hard:'Сложный',
+    setup_title:'Настройки упражнений',setup_op:'Тип операции',setup_level:'Уровень сложности',
+    setup_style:'Стиль вопроса',setup_count:'Количество вопросов',
+    style_vert:'Вертикальный',style_horiz:'Горизонтальный',start_btn:'Начать',
+    next_btn:'Далее →',quit_btn:'Выйти',restart_btn:'🔄 Ещё раз',
+    new_setup_btn:'⚙️ Новые настройки',home_btn:'🏠 Главная',
+    score_label:'Результат',stat_wrong:'Ошибки',stat_time:'Время',
+    pdf_title:'Создать рабочий лист PDF',pdf_count:'Количество вопросов',
+    pdf_title_label:'Заголовок страницы',pdf_name_label:'Имя ученика',
+    generate_pdf:'Создать и скачать PDF',preview:'Предварительный просмотр',
+    pdf_info:'20 вопросов на странице • С ключом ответов',
+    report_title:'Отчёты учеников',students:'Ученики',select_student:'Выберите ученика',
+    awards_title:'Награды и достижения',users_title:'Управление пользователями',
+    add_user:'Добавить пользователя',switch_user:'Выбрать пользователя',name_label:'Полное имя',
+    role_label:'Роль',class_label:'Класс',save_btn:'Сохранить',
+    role_student:'Ученик',role_parent:'Родитель',role_teacher:'Учитель',
+    recent_sessions:'Последние сессии',recent_awards:'Последние награды',
+    no_sessions:'Пока нет сессий',no_awards:'Пока нет наград',
+    welcome:'Привет',welcome_sub:'Готов практиковаться сегодня?',logo_sub:'Платформа обучения математике',
+    result_excellent:'Отлично! 🎉',result_good:'Очень хорошо! 👍',result_ok:'Хорошо! 😊',result_bad:'Нужно больше практики 💪',
+    carry_hint:'перенос →',answer_key:'КЛЮЧ ОТВЕТОВ',page:'Страница',date:'Дата',student:'Ученик',
+    op_plus:'Сложение',op_minus:'Вычитание',op_times:'Умножение',op_divide:'Деление',
+    weakness:'Слабые места',strength:'Сильные стороны',session_history:'История сессий'
+  },
+  ja:{nav_dashboard:'ホーム',nav_practice:'練習',nav_pdf:'PDF作成',
+    nav_report:'レポート',nav_awards:'賞',nav_users:'ユーザー',
+    stat_total:'総問題数',stat_correct:'正解数',stat_sessions:'セッション数',stat_stars:'星',
+    quick_start:'⚡ クイックスタート',op_add:'足し算',op_sub:'引き算',op_mul:'掛け算',
+    op_div:'割り算',op_mix:'混合',level_easy:'簡単',level_med:'普通',level_hard:'難しい',
+    setup_title:'練習設定',setup_op:'演算の種類',setup_level:'難易度',
+    setup_style:'問題スタイル',setup_count:'問題数',
+    style_vert:'縦',style_horiz:'横',start_btn:'開始',
+    next_btn:'次へ →',quit_btn:'終了',restart_btn:'🔄 再挑戦',
+    new_setup_btn:'⚙️ 新しい設定',home_btn:'🏠 ホーム',
+    score_label:'スコア',stat_wrong:'不正解',stat_time:'時間',
+    pdf_title:'PDFワークシートを作成',pdf_count:'問題数',
+    pdf_title_label:'ページタイトル',pdf_name_label:'生徒名',
+    generate_pdf:'PDFを生成してダウンロード',preview:'プレビュー',
+    pdf_info:'1ページ20問 • 解答集付き',
+    report_title:'生徒レポート',students:'生徒',select_student:'生徒を選択してください',
+    awards_title:'賞と実績',users_title:'ユーザー管理',
+    add_user:'ユーザー追加',switch_user:'ユーザーを選択',name_label:'氏名',
+    role_label:'役割',class_label:'学年',save_btn:'保存',
+    role_student:'生徒',role_parent:'保護者',role_teacher:'先生',
+    recent_sessions:'最近のセッション',recent_awards:'最近獲得した賞',
+    no_sessions:'まだセッションがありません',no_awards:'まだ賞がありません',
+    welcome:'こんにちは',welcome_sub:'今日も数学の練習を始めましょう！',logo_sub:'算数学習プラットフォーム',
+    result_excellent:'素晴らしい！ 🎉',result_good:'とても良い！ 👍',result_ok:'良い！ 😊',result_bad:'もっと練習が必要です 💪',
+    carry_hint:'繰り上がり →',answer_key:'解答集',page:'ページ',date:'日付',student:'生徒',
+    op_plus:'足し算',op_minus:'引き算',op_times:'掛け算',op_divide:'割り算',
+    weakness:'弱い分野',strength:'得意分野',session_history:'セッション履歴'
+  },
+  zh:{nav_dashboard:'首页',nav_practice:'练习',nav_pdf:'创建PDF',
+    nav_report:'报告',nav_awards:'奖励',nav_users:'用户',
+    stat_total:'总题数',stat_correct:'正确答案',stat_sessions:'会话',stat_stars:'星星',
+    quick_start:'⚡ 快速开始',op_add:'加法',op_sub:'减法',op_mul:'乘法',
+    op_div:'除法',op_mix:'混合',level_easy:'简单',level_med:'中等',level_hard:'困难',
+    setup_title:'练习设置',setup_op:'运算类型',setup_level:'难度级别',
+    setup_style:'题目样式',setup_count:'题目数量',
+    style_vert:'竖式',style_horiz:'横式',start_btn:'开始',
+    next_btn:'下一题 →',quit_btn:'退出',restart_btn:'🔄 再次练习',
+    new_setup_btn:'⚙️ 新设置',home_btn:'🏠 首页',
+    score_label:'得分',stat_wrong:'错误',stat_time:'时间',
+    pdf_title:'创建PDF练习题',pdf_count:'题目数量',
+    pdf_title_label:'页面标题',pdf_name_label:'学生姓名',
+    generate_pdf:'生成并下载PDF',preview:'预览',
+    pdf_info:'每页20题 • 附答案',
+    report_title:'学生报告',students:'学生',select_student:'选择一名学生查看报告',
+    awards_title:'奖励与成就',users_title:'用户管理',
+    add_user:'添加用户',switch_user:'选择用户',name_label:'姓名',
+    role_label:'角色',class_label:'年级',save_btn:'保存',
+    role_student:'学生',role_parent:'家长',role_teacher:'教师',
+    recent_sessions:'最近会话',recent_awards:'最近获得的奖励',
+    no_sessions:'暂无会话',no_awards:'暂无奖励',
+    welcome:'你好',welcome_sub:'今天准备好练习数学了吗？',logo_sub:'数学学习平台',
+    result_excellent:'太棒了！ 🎉',result_good:'很好！ 👍',result_ok:'不错！ 😊',result_bad:'需要更多练习 💪',
+    carry_hint:'进位 →',answer_key:'答案',page:'页',date:'日期',student:'学生',
+    op_plus:'加法',op_minus:'减法',op_times:'乘法',op_divide:'除法',
+    weakness:'薄弱环节',strength:'强项',session_history:'会话历史'
+  },
+  ko:{nav_dashboard:'홈',nav_practice:'연습',nav_pdf:'PDF 만들기',
+    nav_report:'보고서',nav_awards:'상',nav_users:'사용자',
+    stat_total:'총 문제 수',stat_correct:'정답 수',stat_sessions:'세션',stat_stars:'별',
+    quick_start:'⚡ 빠른 시작',op_add:'덧셈',op_sub:'뺄셈',op_mul:'곱셈',
+    op_div:'나눗셈',op_mix:'혼합',level_easy:'쉬움',level_med:'보통',level_hard:'어려움',
+    setup_title:'연습 설정',setup_op:'연산 종류',setup_level:'난이도',
+    setup_style:'문제 스타일',setup_count:'문제 수',
+    style_vert:'세로',style_horiz:'가로',start_btn:'시작',
+    next_btn:'다음 →',quit_btn:'종료',restart_btn:'🔄 다시 하기',
+    new_setup_btn:'⚙️ 새 설정',home_btn:'🏠 홈',
+    score_label:'점수',stat_wrong:'오답',stat_time:'시간',
+    pdf_title:'PDF 학습지 만들기',pdf_count:'문제 수',
+    pdf_title_label:'페이지 제목',pdf_name_label:'학생 이름',
+    generate_pdf:'PDF 생성 및 다운로드',preview:'미리보기',
+    pdf_info:'페이지당 20문제 • 정답지 포함',
+    report_title:'학생 보고서',students:'학생',select_student:'학생을 선택하세요',
+    awards_title:'상과 성취',users_title:'사용자 관리',
+    add_user:'사용자 추가',switch_user:'사용자 선택',name_label:'이름',
+    role_label:'역할',class_label:'학년',save_btn:'저장',
+    role_student:'학생',role_parent:'학부모',role_teacher:'선생님',
+    recent_sessions:'최근 세션',recent_awards:'최근 획득한 상',
+    no_sessions:'아직 세션 없음',no_awards:'아직 상 없음',
+    welcome:'안녕하세요',welcome_sub:'오늘 수학 연습할 준비가 됐나요?',logo_sub:'수학 학습 플랫폼',
+    result_excellent:'훌륭합니다! 🎉',result_good:'잘 했어요! 👍',result_ok:'좋아요! 😊',result_bad:'더 많은 연습이 필요해요 💪',
+    carry_hint:'올림 →',answer_key:'정답지',page:'페이지',date:'날짜',student:'학생',
+    op_plus:'덧셈',op_minus:'뺄셈',op_times:'곱셈',op_divide:'나눗셈',
+    weakness:'약점 분야',strength:'강점 분야',session_history:'세션 기록'
+  },
+  nl:{nav_dashboard:'Home',nav_practice:'Oefenen',nav_pdf:'PDF maken',
+    nav_report:'Rapporten',nav_awards:'Prijzen',nav_users:'Gebruikers',
+    stat_total:'Totaal vragen',stat_correct:'Goede antwoorden',stat_sessions:'Sessies',stat_stars:'Sterren',
+    quick_start:'⚡ Snel starten',op_add:'Optellen',op_sub:'Aftrekken',op_mul:'Vermenigvuldigen',
+    op_div:'Delen',op_mix:'Gemengd',level_easy:'Makkelijk',level_med:'Gemiddeld',level_hard:'Moeilijk',
+    setup_title:'Oefeningsinstellingen',setup_op:'Bewerkingstype',setup_level:'Moeilijkheidsgraad',
+    setup_style:'Vraagstijl',setup_count:'Aantal vragen',
+    style_vert:'Verticaal',style_horiz:'Horizontaal',start_btn:'Starten',
+    next_btn:'Volgende →',quit_btn:'Stoppen',restart_btn:'🔄 Opnieuw',
+    new_setup_btn:'⚙️ Nieuwe instelling',home_btn:'🏠 Home',
+    score_label:'Score',stat_wrong:'Fout',stat_time:'Tijd',
+    pdf_title:'PDF werkblad maken',pdf_count:'Aantal vragen',
+    pdf_title_label:'Paginatitel',pdf_name_label:'Naam leerling',
+    generate_pdf:'PDF genereren en downloaden',preview:'Voorbeeld',
+    pdf_info:'20 vragen per pagina • Antwoordsleutel inbegrepen',
+    report_title:'Leerlingrapporten',students:'Leerlingen',select_student:'Selecteer een leerling',
+    awards_title:'Prijzen en prestaties',users_title:'Gebruikersbeheer',
+    add_user:'Gebruiker toevoegen',switch_user:'Gebruiker selecteren',name_label:'Volledige naam',
+    role_label:'Rol',class_label:'Klas',save_btn:'Opslaan',
+    role_student:'Leerling',role_parent:'Ouder',role_teacher:'Leraar',
+    recent_sessions:'Recente sessies',recent_awards:'Recent verdiende prijzen',
+    no_sessions:'Nog geen sessies',no_awards:'Nog geen prijzen',
+    welcome:'Hallo',welcome_sub:'Klaar om vandaag te oefenen?',logo_sub:'Wiskundeleerplatform',
+    result_excellent:'Uitstekend! 🎉',result_good:'Heel goed! 👍',result_ok:'Goed! 😊',result_bad:'Meer oefening nodig 💪',
+    carry_hint:'overdracht →',answer_key:'ANTWOORDSLEUTEL',page:'Pagina',date:'Datum',student:'Leerling',
+    op_plus:'Optelling',op_minus:'Aftrekking',op_times:'Vermenigvuldiging',op_divide:'Deling',
+    weakness:'Zwakke gebieden',strength:'Sterke gebieden',session_history:'Sessiegeschiedenis'
+  }
+};
+
+let currentLang = 'tr';
+function t(key){return (i18n[currentLang]&&i18n[currentLang][key])||i18n.tr[key]||key;}
+function changeLang(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  if(lang==='ar'){document.body.style.direction='rtl';}else{document.body.style.direction='ltr';}
+  applyTranslations();
+  updateDashboard();
+}
+function applyTranslations(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    el.textContent=t(key);
+  });
+  updateWelcome();
+}
+
+// ============================================================
+// VERİ YÖNETİMİ
+// ============================================================
+let appData = {
+  users:[
+    {id:1,name:'Öğrenci',role:'ogrenci',grade:'',stars:0,sessions:[],stats:{toplama:{correct:0,wrong:0},cikarma:{correct:0,wrong:0},carpma:{correct:0,wrong:0},bolme:{correct:0,wrong:0}}}
+  ],
+  currentUserId:1,
+  earnedAwards:[],
+  usedQuestions:new Set()
+};
+function currentUser(){return appData.users.find(u=>u.id===appData.currentUserId);}
+
+// ============================================================
+// EKRAN YÖNETİMİ
+// ============================================================
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll(`[data-screen="${name}"]`).forEach(n=>n.classList.add('active'));
+  if(name==='dashboard')updateDashboard();
+  if(name==='report')renderReport();
+  if(name==='awards')renderAwards();
+  if(name==='users')renderUsers();
+  if(name==='practice'){document.getElementById('practiceSetup').classList.remove('hidden');document.getElementById('quizScreen').classList.add('hidden');document.getElementById('resultScreen').classList.add('hidden');}
+  if(name==='timequiz'){
+    clearInterval(tqState.timer);
+    document.getElementById('tqSetup').classList.remove('hidden');
+    document.getElementById('tqScreen').classList.add('hidden');
+    document.getElementById('tqResult').classList.add('hidden');
+  }
+  if(name==='settings') renderSettings();
+}
+function showModal(id){
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='editUserModal'){
+    const u=currentUser();
+    if(u){
+      document.getElementById('editFirstName').value=u.firstName||'';
+      document.getElementById('editLastName').value=u.lastName||'';
+      document.getElementById('editUsername').value=u.username||'';
+      document.getElementById('editEmail').value=u.email||'';
+      document.getElementById('editPhone').value=u.phone||'';
+    }
+  }
+}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+
+// ============================================================
+// OPTİON SEÇME
+// ============================================================
+let opts={op:'toplama',lvl:'kolay',style:'yatay',count:'10',pdfOp:'toplama',pdfLvl:'kolay',pdfCount:'20',pdfStyle:'dikey',tqOp:'toplama',tqLvl:'kolay',tqTime:'60',tqCount:'20'};
+function selectOpt(btn,group){
+  btn.closest('.option-group').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  opts[group]=btn.getAttribute('data-val');
+}
+
+// ============================================================
+// SORU ÜRETİCİ
+// ============================================================
+function getRanges(op,lvl){
+  const r={
+    toplama:{kolay:[1,20,1,20],orta:[10,99,10,99],zor:[100,999,100,999]},
+    cikarma:{kolay:[1,20,1,20],orta:[10,99,10,99],zor:[100,999,100,999]},
+    carpma: {kolay:[1,10,1,10],orta:[2,15,2,15],  zor:[10,99,2,25]},
+    bolme:  {kolay:[1,10,1,10],orta:[2,15,2,15],  zor:[10,99,2,25]}
+  };
+  return r[op]?r[op][lvl]:r.toplama[lvl];
+}
+function randomInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function makeQ(ops,lvl){
+  // range: [minA, maxA, minB, maxB]
+  const range=getRanges(ops,lvl);
+  const minA=range[0],maxA=range[1],minB=range[2],maxB=range[3];
+  let a,b,answer,symbol;
+  if(ops==='toplama'){a=randomInt(minA,maxA);b=randomInt(minB,maxB);answer=a+b;symbol='+';}
+  else if(ops==='cikarma'){a=randomInt(minA,maxA);b=randomInt(minB,maxB);if(b>a){[a,b]=[b,a];}answer=a-b;symbol='−';}
+  else if(ops==='carpma'){a=randomInt(minA,maxA);b=randomInt(minB,maxB);answer=a*b;symbol='×';}
+  else{b=randomInt(Math.max(minB,2),maxB);answer=randomInt(minA,maxA);a=answer*b;symbol='÷';}
+  return{a,b,answer,op:ops,symbol};
+}
+function generateQuestion(op,lvl){
+  const ops=op==='karisik'?['toplama','cikarma','carpma','bolme'][randomInt(0,3)]:op;
+  for(let attempts=0;attempts<50;attempts++){
+    const q=makeQ(ops,lvl);
+    const key=ops+'-'+q.a+'-'+q.b;
+    if(!appData.usedQuestions.has(key)){appData.usedQuestions.add(key);return q;}
+  }
+  return makeQ(ops,lvl);
+}
+function generateQuestionBatch(op,lvl,count){
+  const qs=[];const seen=new Set();
+  for(let i=0;i<count*5&&qs.length<count;i++){
+    const q=generateQuestion(op,lvl);
+    const k=q.a+''+q.symbol+''+q.b;
+    if(!seen.has(k)){seen.add(k);qs.push(q);}
+  }
+  // fallback if not enough
+  while(qs.length<count){
+    const ops=op==='karisik'?['toplama','cikarma','carpma','bolme'][randomInt(0,3)]:op;
+    qs.push(makeQ(ops,lvl));
+  }
+  return qs;
+}
+
+// ============================================================
+// QUIZ MOTORU
+// ============================================================
+let quizState={questions:[],current:0,score:0,wrong:0,answers:[],startTime:0,timer:null,style:'dikey',op:'toplama'};
+
+function startQuiz(){
+  quizState.questions=generateQuestionBatch(opts.op,opts.lvl,parseInt(opts.count));
+  quizState.current=0;quizState.score=0;quizState.wrong=0;quizState.answers=[];quizState.style=opts.style;quizState.op=opts.op;
+  quizState.startTime=Date.now();
+  document.getElementById('practiceSetup').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizTotal').textContent=quizState.questions.length;
+  startTimer();renderQuestion();
+}
+function quickStart(op,lvl,style){
+  opts.op=op;opts.lvl=lvl;opts.style='yatay';opts.count='10';
+  showScreen('practice');setTimeout(()=>startQuiz(),100);
+}
+function startTimer(){
+  if(quizState.timer)clearInterval(quizState.timer);
+  quizState.timer=setInterval(()=>{
+    const s=Math.floor((Date.now()-quizState.startTime)/1000);
+    document.getElementById('timerDisplay').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  },500);
+}
+
+function renderQuestion(){
+  const q=quizState.questions[quizState.current];
+  const pct=((quizState.current)/quizState.questions.length)*100;
+  document.getElementById('quizProgressFill').style.width=pct+'%';
+  document.getElementById('quizCurrent').textContent=quizState.current+1;
+  document.getElementById('liveScore').textContent=quizState.score;
+  document.getElementById('nextBtnWrap').style.display='none';
+  const area=document.getElementById('questionArea');
+  // Pratik modu: her zaman yatay (yan yana)
+  renderHorizontal(q,area);
+}
+
+function renderVertical(q,area,useSingleBox){
+  const ansStr=String(q.answer);
+  const digits=ansStr.length;
+  if(useSingleBox){
+    const maxLen=String(q.answer).length;
+    area.innerHTML=`
+    <div class="question-vertical pop-in">
+      <div class="num-top">${q.a}</div>
+      <div class="op-row"><div class="op-sym">${q.symbol}</div><div class="num-bot">${q.b}</div></div>
+      <hr class="divider-line">
+      <div class="answer-boxes" id="ansBoxes">
+        <input type="text" class="answer-box" id="ans0" maxlength="${maxLen}" inputmode="numeric"
+          style="width:${maxLen>1?'88px':'62px'}"
+          oninput="handleSingleBoxInput(this,${maxLen})" placeholder="?" autocomplete="off">
+      </div>
+      <div class="result-icon" id="resultIcon2"></div>
+    </div>`;
+    setTimeout(()=>document.getElementById('ans0')?.focus(),100);
+  } else {
+    let boxes='';
+    const numDigits=Math.max(digits,2);
+    for(let i=numDigits-1;i>=0;i--){
+      boxes+=`<input type="text" class="answer-box" id="ans${i}" maxlength="1" inputmode="numeric" placeholder="?" autocomplete="off">`;
+    }
+    let carryRow='';
+    if(q.op==='toplama'||q.op==='cikarma'){
+      for(let i=numDigits-1;i>=0;i--){
+        carryRow+=`<input type="text" class="carry-box" id="carry${i}" maxlength="1" inputmode="numeric" placeholder="" tabindex="-1" autocomplete="off">`;
+      }
+    }
+    area.innerHTML=`
+    <div class="question-vertical pop-in">
+      ${carryRow?`<div class="answer-boxes" style="margin-bottom:4px;">${carryRow}</div>`:''}
+      <div style="font-size:11px;color:var(--purple);text-align:right;margin-bottom:2px;font-weight:700;">${carryRow?'← '+t('carry_hint'):''}</div>
+      <div class="num-top">${q.a}</div>
+      <div class="op-row"><div class="op-sym">${q.symbol}</div><div class="num-bot">${q.b}</div></div>
+      <hr class="divider-line">
+      <div class="answer-boxes" id="ansBoxes">${boxes}</div>
+      <div class="result-icon" id="resultIcon2"></div>
+    </div>`;
+    // En sağ (birler) kutusuna odaklan
+    document.getElementById('ans0')?.focus();
+    // Otomatik odak geçişi: birler → onlar → yüzler
+    for(let i=0;i<numDigits;i++){
+      const box=document.getElementById(`ans${i}`);
+      if(box){
+        box.addEventListener('input',function(){
+          if(this.value.length===1){
+            if(i<numDigits-1){document.getElementById(`ans${i+1}`)?.focus();}
+            else{checkVerticalAnswer(q,numDigits);}
+          }
+        });
+      }
+    }
+  }
+}
+
+function handleSingleBoxInput(el,maxLen){
+  // Cevap tam girildiğinde kontrol et
+  if(el.value.length>=maxLen) checkSingleAnswer(el);
+}
+function checkSingleAnswer(el){
+  const q=quizState.questions[quizState.current];
+  const val=parseInt(el.value);
+  if(isNaN(val)) return;
+  el.disabled=true;
+  if(val===q.answer){
+    el.classList.add('correct');
+    document.getElementById('resultIcon2').innerHTML='✅';
+    quizState.score++;quizState.answers.push({q,userAns:val,correct:true});
+  }else{
+    el.classList.add('wrong');el.classList.add('shake');
+    document.getElementById('resultIcon2').innerHTML='❌';
+    setTimeout(()=>el.classList.remove('shake'),400);
+    quizState.wrong++;quizState.answers.push({q,userAns:val,correct:false});
+  }
+  document.getElementById('liveScore').textContent=quizState.score;
+  document.getElementById('nextBtnWrap').style.display='flex';
+}
+
+function checkVerticalAnswer(q,numDigits){
+  const ansStr=String(q.answer).padStart(numDigits,'0');
+  let allFilled=true;
+  for(let i=0;i<numDigits;i++){
+    const box=document.getElementById(`ans${i}`);
+    if(!box||!box.value){allFilled=false;break;}
+  }
+  if(!allFilled)return;
+  let userNum='';
+  for(let i=numDigits-1;i>=0;i--){userNum+=document.getElementById(`ans${i}`).value;}
+  const userVal=parseInt(userNum);
+  const correct=userVal===q.answer;
+  for(let i=0;i<numDigits;i++){
+    const box=document.getElementById(`ans${i}`);
+    if(box){box.classList.add(correct?'correct':'wrong');}
+  }
+  document.getElementById('resultIcon2').innerHTML=correct?'✅':'❌';
+  if(correct){quizState.score++;}else{quizState.wrong++;}
+  quizState.answers.push({q,userAns:userVal,correct});
+  document.getElementById('liveScore').textContent=quizState.score;
+  document.getElementById('nextBtnWrap').style.display='flex';
+}
+
+function renderHorizontal(q,area){
+  const ansLen=String(q.answer).length;
+  area.innerHTML=`
+  <div class="question-horizontal pop-in">
+    <div class="eq-display">
+      <span>${q.a}</span>
+      <span class="eq-op">${q.symbol}</span>
+      <span>${q.b}</span>
+      <span class="eq-eq">=</span>
+      <input type="text" class="answer-input-h" id="hAns" inputmode="numeric" placeholder="?" autocomplete="off" maxlength="${ansLen+1}">
+    </div>
+    <div class="result-icon" id="resultIcon2" style="text-align:center;margin-top:16px;font-size:48px;"></div>
+  </div>`;
+  const inp=document.getElementById('hAns');
+  let answered=false;
+  setTimeout(()=>inp?.focus(),100);
+  function tryCheck(){
+    if(answered)return;
+    const val=parseInt(inp.value);
+    if(isNaN(val)||inp.value==='')return;
+    answered=true;
+    inp.disabled=true;
+    if(val===q.answer){
+      inp.classList.add('correct');
+      document.getElementById('resultIcon2').innerHTML='✅';
+      quizState.score++;quizState.answers.push({q,userAns:val,correct:true});
+    }else{
+      inp.classList.add('wrong');inp.classList.add('shake');
+      document.getElementById('resultIcon2').innerHTML='❌';
+      setTimeout(()=>inp.classList.remove('shake'),400);
+      quizState.wrong++;quizState.answers.push({q,userAns:val,correct:false});
+    }
+    document.getElementById('liveScore').textContent=quizState.score;
+    document.getElementById('nextBtnWrap').style.display='flex';
+  }
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')tryCheck();});
+  inp.addEventListener('input',()=>{
+    // Cevap uzunluğu kadar girilince otomatik kontrol
+    if(inp.value.length>=ansLen) tryCheck();
+  });
+}
+
+function nextQuestion(){
+  quizState.current++;
+  if(quizState.current>=quizState.questions.length){endQuiz();}else{renderQuestion();}
+}
+
+function endQuiz(){
+  clearInterval(quizState.timer);
+  const total=quizState.answers.length||quizState.questions.length;
+  const correct=quizState.score;
+  const pct=Math.round((correct/total)*100);
+  const elapsed=Math.round((Date.now()-quizState.startTime)/1000);
+  // Kaydet
+  const user=currentUser();
+  if(user){
+    user.sessions.unshift({date:new Date().toLocaleDateString('tr-TR'),op:opts.op,lvl:opts.lvl,correct,total,pct,time:elapsed});
+    // İstatistikleri güncelle
+    quizState.answers.forEach(a=>{
+      const op=a.q.op;
+      if(user.stats[op]){
+        if(a.correct)user.stats[op].correct++;else user.stats[op].wrong++;
+      }
+    });
+    // Yıldız ver
+    const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+    user.stars+=stars;
+    // Ödül kontrolü
+    checkAwards(user,correct,total,pct,elapsed);
+  }
+  showResult(correct,total,pct,elapsed);
+}
+
+function showResult(correct,total,pct,elapsed){
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  document.getElementById('resultIcon').textContent=pct>=90?'🎉':pct>=70?'🌟':pct>=50?'😊':'💪';
+  document.getElementById('resultTitle').textContent=pct>=90?t('result_excellent'):pct>=70?t('result_good'):pct>=50?t('result_ok'):t('result_bad');
+  document.getElementById('resultPct').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=correct;
+  document.getElementById('resWrong').textContent=total-correct;
+  document.getElementById('resTime').textContent=`${Math.floor(elapsed/60)}:${String(elapsed%60).padStart(2,'0')}`;
+  const starsRow=document.getElementById('starsRow');
+  starsRow.innerHTML='';
+  for(let i=0;i<3;i++){const s=document.createElement('span');s.textContent=i<stars?'⭐':'☆';starsRow.appendChild(s);}
+  // Cevap özeti
+  const review=document.getElementById('answerReview');
+  review.innerHTML='<div class="section-title" style="font-size:16px;">📋 Cevap Özeti</div>';
+  quizState.answers.slice(0,20).forEach((a,i)=>{
+    const el=document.createElement('div');
+    el.className='review-item '+(a.correct?'ok':'fail');
+    el.innerHTML=`<span class="review-icon">${a.correct?'✅':'❌'}</span><span>${a.q.a} ${a.q.symbol} ${a.q.b} = ${a.q.answer}</span>${!a.correct?`<span style="margin-left:auto;color:var(--red);font-size:13px;">(${a.userAns??'?'})</span>`:''}`;
+    review.appendChild(el);
+  });
+  updateDashboard();
+}
+
+function restartSame(){
+  startQuiz();
+}
+
+// ============================================================
+// ÖDÜL SİSTEMİ
+// ============================================================
+const allAwards=[
+  {id:'first_star',emoji:'⭐',name:'İlk Yıldız',name_en:'First Star',desc:'İlk soruyu doğru çözdün',desc_en:'Solved your first question correctly',cond:u=>u.stats.toplama.correct+u.stats.cikarma.correct+u.stats.carpma.correct+u.stats.bolme.correct>=1},
+  {id:'ten_correct',emoji:'🔟',name:'On Doğru',name_en:'Ten Correct',desc:'Toplam 10 doğru cevap',desc_en:'10 correct answers total',cond:u=>u.stats.toplama.correct+u.stats.cikarma.correct+u.stats.carpma.correct+u.stats.bolme.correct>=10},
+  {id:'perfect',emoji:'💯',name:'Mükemmel!',name_en:'Perfect!',desc:'Bir oturumda %100 başarı',desc_en:'100% in one session',cond:(u,s)=>s&&s.pct===100},
+  {id:'speed_demon',emoji:'⚡',name:'Hız Şeytanı',name_en:'Speed Demon',desc:'10 soruyu 60 saniyede bitir',desc_en:'Finish 10 questions in 60 seconds',cond:(u,s)=>s&&s.total>=10&&s.time<60},
+  {id:'marathon',emoji:'🏃',name:'Maraton',name_en:'Marathon',desc:'30 soru çöz',desc_en:'Solve 30 questions',cond:u=>u.stats.toplama.correct+u.stats.cikarma.correct+u.stats.carpma.correct+u.stats.bolme.correct>=30},
+  {id:'add_master',emoji:'➕',name:'Toplama Ustası',name_en:'Addition Master',desc:'20 toplama sorusu doğru',desc_en:'20 correct addition',cond:u=>u.stats.toplama.correct>=20},
+  {id:'sub_master',emoji:'➖',name:'Çıkarma Ustası',name_en:'Subtraction Master',desc:'20 çıkarma sorusu doğru',desc_en:'20 correct subtraction',cond:u=>u.stats.cikarma.correct>=20},
+  {id:'mul_master',emoji:'✖️',name:'Çarpma Ustası',name_en:'Multiplication Master',desc:'20 çarpma sorusu doğru',desc_en:'20 correct multiplication',cond:u=>u.stats.carpma.correct>=20},
+  {id:'div_master',emoji:'➗',name:'Bölme Ustası',name_en:'Division Master',desc:'20 bölme sorusu doğru',desc_en:'20 correct division',cond:u=>u.stats.bolme.correct>=20},
+  {id:'all_star',emoji:'🌟',name:'Süper Yıldız',name_en:'Super Star',desc:'50 yıldız kazan',desc_en:'Earn 50 stars',cond:u=>u.stars>=50},
+  {id:'five_sessions',emoji:'📅',name:'Düzenli Öğrenci',name_en:'Regular Student',desc:'5 oturum tamamla',desc_en:'Complete 5 sessions',cond:u=>u.sessions.length>=5},
+  {id:'champion',emoji:'🏆',name:'Şampiyon',name_en:'Champion',desc:'100 doğru cevap',desc_en:'100 correct answers',cond:u=>u.stats.toplama.correct+u.stats.cikarma.correct+u.stats.carpma.correct+u.stats.bolme.correct>=100},
+  {id:'hard_mode',emoji:'🔥',name:'Ateş',name_en:'Fire',desc:'Zor modda %80+ başarı',desc_en:'80%+ in hard mode',cond:(u,s)=>s&&s.lvl==='zor'&&s.pct>=80},
+  {id:'mixed_master',emoji:'🔀',name:'Karışık Usta',name_en:'Mixed Master',desc:'Karışık modda 20 doğru',desc_en:'20 correct in mixed mode',cond:u=>u.sessions.filter(s=>s.op==='karisik').reduce((a,s)=>a+s.correct,0)>=20},
+  {id:'golden',emoji:'🥇',name:'Altın Madalya',name_en:'Gold Medal',desc:'3 oturumda üst üste %90+',desc_en:'3 sessions in a row 90%+',cond:u=>u.sessions.length>=3&&u.sessions.slice(0,3).every(s=>s.pct>=90)}
+];
+
+function checkAwards(user,correct,total,pct,elapsed){
+  const session={correct,total,pct,time:elapsed,lvl:opts.lvl,op:opts.op};
+  let newAwards=[];
+  allAwards.forEach(award=>{
+    const alreadyEarned=appData.earnedAwards.some(e=>e.userId===user.id&&e.awardId===award.id);
+    if(!alreadyEarned&&award.cond(user,session)){
+      appData.earnedAwards.push({userId:user.id,awardId:award.id,date:new Date().toLocaleDateString('tr-TR')});
+      newAwards.push(award);
+    }
+  });
+  if(newAwards.length>0){
+    const awardEl=document.getElementById('awardEarned');
+    awardEl.classList.remove('hidden');
+    awardEl.innerHTML=`🏆 Yeni Ödül Kazandın!<br><span style="font-size:28px;">${newAwards.map(a=>a.emoji).join(' ')}</span><br><strong>${newAwards.map(a=>a.name).join(', ')}</strong>`;
+  }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function updateDashboard(){
+  const user=currentUser();
+  if(!user)return;
+  const el1=document.getElementById('hcPts1');
+  const el3=document.getElementById('hcPts3');
+  const el4=document.getElementById('hcPts4');
+  if(el1) el1.textContent=user.stars+' ⭐';
+  if(el3) el3.textContent=user.sessions.length+' 📊';
+  if(el4){const ec=(appData.earnedAwards||[]).filter(e=>e.userId===user.id).length;el4.textContent=ec+' 🏆';}
+  updateWelcome();
+}
+function updateWelcome(){
+  const user=currentUser();if(!user)return;
+  const displayName=user.username||user.firstName||(user.name&&user.name!=='Öğrenci'?user.name.split(' ')[0]:null)||'Kullanıcı';
+  const wt=document.getElementById('welcomeTitle');
+  const ws=document.getElementById('welcomeSub');
+  const cu=document.getElementById('currentUserName');
+  if(wt)wt.textContent=`${t('welcome')}, ${displayName}! 👋`;
+  if(ws)ws.textContent=t('welcome_sub');
+  if(cu)cu.textContent=displayName;
+}
+
+// ============================================================
+// RAPOR
+// ============================================================
+function renderReport(){
+  const user=currentUser();
+  if(!user)return;
+  showStudentReport(user.id);
+}
+
+function showStudentReport(id){
+  const user=appData.users.find(u=>u.id===id);if(!user)return;
+  const total=u=>u.correct+u.wrong||1;
+  const pct=u=>Math.round((u.correct/total(u))*100);
+  const detail=document.getElementById('reportDetail');
+  const earnedCount=appData.earnedAwards.filter(e=>e.userId===id).length;
+  detail.innerHTML=`
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <div class="student-avatar" style="width:56px;height:56px;font-size:22px;">${user.name[0]}</div>
+    <div>
+      <div style="font-size:20px;font-weight:800;">${user.name}</div>
+      <div style="color:var(--text-muted);font-size:13px;">${user.grade} · ⭐ ${user.stars} yıldız · 🏆 ${earnedCount} ödül</div>
+    </div>
+  </div>
+  <div class="section-title" style="font-size:16px;">📊 İşlem Bazlı Başarı</div>
+  <div class="op-grid">
+    <div class="op-card plus"><div class="op-card-sym">➕</div><div class="op-card-pct">${pct(user.stats.toplama)}%</div><div class="op-card-label">${t('op_add')}<br>${user.stats.toplama.correct}✅ ${user.stats.toplama.wrong}❌</div></div>
+    <div class="op-card minus"><div class="op-card-sym">➖</div><div class="op-card-pct">${pct(user.stats.cikarma)}%</div><div class="op-card-label">${t('op_sub')}<br>${user.stats.cikarma.correct}✅ ${user.stats.cikarma.wrong}❌</div></div>
+    <div class="op-card mult"><div class="op-card-sym">✖️</div><div class="op-card-pct">${pct(user.stats.carpma)}%</div><div class="op-card-label">${t('op_mul')}<br>${user.stats.carpma.correct}✅ ${user.stats.carpma.wrong}❌</div></div>
+    <div class="op-card div"><div class="op-card-sym">➗</div><div class="op-card-pct">${pct(user.stats.bolme)}%</div><div class="op-card-label">${t('op_div')}<br>${user.stats.bolme.correct}✅ ${user.stats.bolme.wrong}❌</div></div>
+  </div>
+  <div class="section-title" style="font-size:16px;">📈 Genel İlerleme</div>
+  ${['toplama','cikarma','carpma','bolme'].map(op=>{
+    const p=pct(user.stats[op]);
+    const color=p>=80?'fill-green':p>=60?'fill-purple':p>=40?'fill-blue':'fill-red';
+    const names={toplama:t('op_add'),cikarma:t('op_sub'),carpma:t('op_mul'),bolme:t('op_div')};
+    return `<div class="progress-bar-wrap"><div class="progress-label"><span>${names[op]}</span><span>${p}%</span></div><div class="progress-bar"><div class="progress-fill ${color}" style="width:${p}%"></div></div></div>`;
+  }).join('')}
+  <div class="section-title" style="font-size:16px;margin-top:20px;">📋 ${t('session_history')}</div>
+  ${user.sessions.length===0?`<div style="color:var(--text-muted);text-align:center;padding:20px;">${t('no_sessions')}</div>`:`
+  <div style="overflow:auto;max-height:200px;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr style="background:var(--bg);font-weight:700;">
+        <td style="padding:8px;">Tarih</td><td>İşlem</td><td>Seviye</td><td>Sonuç</td><td>Süre</td>
+      </tr></thead>
+      <tbody>${user.sessions.map(s=>`<tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px;">${s.date}</td><td>${s.op}</td><td>${s.lvl}</td>
+        <td style="color:${s.pct>=70?'var(--green)':'var(--red)'};">${s.correct}/${s.total} (${s.pct}%)</td>
+        <td>${Math.floor(s.time/60)}:${String(s.time%60).padStart(2,'0')}</td>
+      </tr>`).join('')}</tbody>
+    </table>
+  </div>`}`;
+}
+
+// ============================================================
+// ÖDÜLLER SAYFASI
+// ============================================================
+function renderAwards(){
+  const user=currentUser();
+  const grid=document.getElementById('awardsGrid');
+  grid.innerHTML=allAwards.map(award=>{
+    const earned=appData.earnedAwards.some(e=>e.userId===user?.id&&e.awardId===award.id);
+    return `<div class="award-card ${earned?'earned':'locked'}">
+      <div class="award-emoji">${award.emoji}</div>
+      <div class="award-title">${award.name}</div>
+      <div class="award-desc">${award.desc}</div>
+      ${earned?'<div style="color:var(--green);font-weight:700;font-size:12px;margin-top:8px;">✅ Kazanıldı!</div>':'<div style="font-size:18px;margin-top:8px;">🔒</div>'}
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// KULLANICI YÖNETİMİ
+// ============================================================
+function renderUsers(){
+  const user=currentUser();
+  if(!user)return;
+  const grid=document.getElementById('usersGrid');
+  const totalQ=user.sessions.reduce((a,s)=>a+s.total,0);
+  const totalC=user.sessions.reduce((a,s)=>a+s.correct,0);
+  const initials=((user.firstName||user.name||'?')[0]+(user.lastName?user.lastName[0]:'')).toUpperCase();
+  grid.innerHTML=`
+  <div class="user-card" style="grid-column:1/-1;text-align:center;padding:28px 20px;">
+    <div class="user-avatar-big" style="margin:0 auto 16px;">${initials}</div>
+    <div class="user-name">${user.name||'—'}</div>
+    ${user.username?`<div style="color:var(--purple);font-weight:700;font-size:13px;margin-top:2px;">@${user.username}</div>`:''}
+    ${user.email?`<div style="color:var(--text-muted);font-size:13px;margin-top:4px;">✉️ ${user.email}</div>`:''}
+    ${user.phone?`<div style="color:var(--text-muted);font-size:13px;margin-top:2px;">📞 ${user.phone}</div>`:''}
+    <div class="user-stars" style="font-size:16px;margin:12px 0;">⭐ ${user.stars} yıldız</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;">
+      <div style="background:var(--bg);border-radius:12px;padding:12px;"><div style="font-size:20px;font-weight:900;color:var(--purple);">${totalQ}</div><div style="font-size:11px;color:var(--text-muted);font-weight:700;">Toplam Soru</div></div>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;"><div style="font-size:20px;font-weight:900;color:var(--green);">${totalC}</div><div style="font-size:11px;color:var(--text-muted);font-weight:700;">Doğru</div></div>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;"><div style="font-size:20px;font-weight:900;color:var(--blue);">${user.sessions.length}</div><div style="font-size:11px;color:var(--text-muted);font-weight:700;">Oturum</div></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;min-height:48px;" onclick="showModal('editUserModal')">✏️ Profili Düzenle</button>
+  </div>`;
+}
+function switchToUser(id){
+  appData.currentUserId=id;
+  updateDashboard();
+  renderUsers();
+  closeModal('userModal');
+}
+function renderUserSwitchList(){}  // artık kullanılmıyor
+function saveEditUser(){
+  const firstName=document.getElementById('editFirstName').value.trim();
+  const lastName=document.getElementById('editLastName').value.trim();
+  const username=document.getElementById('editUsername').value.trim();
+  const email=document.getElementById('editEmail').value.trim();
+  const phone=document.getElementById('editPhone').value.trim();
+  if(!firstName){alert('Lütfen adınızı girin!');return;}
+  const user=currentUser();
+  if(user){
+    user.firstName=firstName;
+    user.lastName=lastName;
+    user.name=firstName+(lastName?' '+lastName:'');
+    user.username=username;
+    user.email=email;
+    user.phone=phone;
+  }
+  closeModal('editUserModal');
+  updateWelcome();
+  renderUsers();
+}
+
+// ============================================================
+// PDF ÜRETİCİ
+// ============================================================
+
+function makePDFQ(activeOp, lvl){
+  // range format: [minA, maxA, minB, maxB]
+  const range=getRanges(activeOp,lvl);
+  const minA=range[0],maxA=range[1],minB=range[2],maxB=range[3];
+  let a,b,answer,symbol;
+  if(activeOp==='toplama'){
+    a=randomInt(minA,maxA); b=randomInt(minB,maxB); answer=a+b; symbol='+';
+  } else if(activeOp==='cikarma'){
+    a=randomInt(minA,maxA); b=randomInt(minB,maxB);
+    if(b>a){let t=a;a=b;b=t;} answer=a-b; symbol='-';
+  } else if(activeOp==='carpma'){
+    a=randomInt(minA,maxA); b=randomInt(minB,maxB); answer=a*b; symbol='x';
+  } else {
+    // bolme: answer*b=a
+    b=randomInt(Math.max(minB,2),maxB);
+    answer=randomInt(minA,maxA);
+    a=answer*b; symbol=':';
+  }
+  return {a,b,answer,op:activeOp,symbol};
+}
+
+function generatePDFQuestions(op,lvl,count){
+  const seen=new Set();
+  const result=[];
+  const ops=['toplama','cikarma','carpma','bolme'];
+  let tries=0;
+  while(result.length<count && tries<count*30){
+    tries++;
+    const activeOp=op==='karisik'?ops[Math.floor(Math.random()*4)]:op;
+    const q=makePDFQ(activeOp,lvl);
+    const key=q.op+'-'+q.a+'-'+q.b;
+    if(!seen.has(key)){seen.add(key);result.push(q);}
+  }
+  // Fallback: if not enough unique, just add without uniqueness check
+  while(result.length<count){
+    const activeOp=op==='karisik'?ops[Math.floor(Math.random()*4)]:op;
+    result.push(makePDFQ(activeOp,lvl));
+  }
+  return result;
+}
+
+function buildPdfHtml(pagesHtml){
+  return '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><style>'
+    +'*{margin:0;padding:0;box-sizing:border-box;}'
+    +'body{font-family:Arial,sans-serif;}'
+    +'@page{size:A4;margin:5mm 8mm;}'
+    +'.page{width:190mm;page-break-after:always;}'
+    +'.page:last-of-type{page-break-after:auto;}'
+    +'.ph{margin-bottom:4mm;}'
+    +'.ph-top-row{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;}'
+    +'.ptitle{font-size:14pt;font-weight:900;color:#6C5CE7;flex:1;text-align:center;}'
+    +'.pmeta-date{font-size:7.5pt;color:#888;white-space:nowrap;min-width:36mm;}'
+    +'.pmeta-page{font-size:7.5pt;color:#888;white-space:nowrap;min-width:36mm;text-align:right;}'
+    +'.ph-bottom{margin-top:0.5mm;}'
+    +'.pmeta-left{font-size:7.5pt;color:#888;}'
+    +'.vgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,50mm);gap:2mm;}'
+    +'.vbox{border:2px solid #6C5CE7;border-radius:4mm;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-end;padding:3mm 4mm 2mm;overflow:hidden;}'
+    +'.vt{border-collapse:collapse;margin-left:auto;margin-top:2mm;}'
+    +'.vt-op-cell{font-size:13pt;font-weight:900;color:#000;text-align:left;vertical-align:middle;padding-right:2mm;width:10mm;white-space:nowrap;}'
+    +'.vt-num-cell{font-size:13pt;font-weight:900;text-align:right;vertical-align:middle;white-space:nowrap;padding:0;min-width:12mm;}'
+    +'.vt-line-cell{border-top:2px solid #000;padding:0;height:1px;}'
+    +'.vt-ans-cell{height:10mm;}'
+    +'.divt{border-collapse:collapse;}'
+    +'.divt-left{font-size:13pt;font-weight:900;padding-right:3mm;vertical-align:middle;white-space:nowrap;}'
+    +'.divt-vline{width:2px;background:#000;padding:0;}'
+    +'.divt-top{font-size:13pt;font-weight:900;padding-left:3mm;vertical-align:middle;border-bottom:2px solid #000;white-space:nowrap;min-width:12mm;}'
+    +'.divt-spacer{padding:0;height:10mm;}'
+    +'.divt-ans{padding-left:3mm;height:10mm;}'
+    +'.hpage-wrap{display:flex;justify-content:center;align-items:center;min-height:260mm;}'
+    +'.hgrid{display:grid;grid-template-columns:1fr 3px 1fr;gap:0;width:180mm;}'
+    +'.hcol{display:flex;flex-direction:column;gap:4mm;padding:4mm 5mm;}'
+    +'.hdiv{background:#6C5CE7;}'
+    +'.hbox{border:2px solid #6C5CE7;border-radius:4mm;padding:4mm 5mm;display:flex;align-items:center;justify-content:flex-start;gap:3mm;font-weight:700;height:19mm;}'
+    +'.h-num{font-size:13pt;font-weight:900;}'
+    +'.h-op{font-size:13pt;font-weight:900;color:#000;}'
+    +'.h-eq{font-size:13pt;color:#555;margin:0 1mm;}'
+    +'.h-blank{display:inline-block;width:18mm;vertical-align:bottom;height:14px;}'
+    +'@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}'
+    +'</style></head><body>'+pagesHtml+'</body></html>';
+}
+
+function generatePDF(mode){
+  if(!mode) mode='download';
+  var op=opts.pdfOp||'toplama';
+  var lvl=opts.pdfLvl||'kolay';
+  var count=parseInt(opts.pdfCount||'20');
+  var style=opts.pdfStyle||'dikey';
+  var titleVal=document.getElementById('pdfTitle').value||'Matematik Calisma Kagidi';
+  var studentName=document.getElementById('pdfStudentName').value||'';
+  var qs=generatePDFQuestions(op,lvl,count);
+  var opSymbols={toplama:'+',cikarma:'-',carpma:'x',bolme:':'};
+  var now2=new Date();
+  var today=now2.toLocaleDateString('tr-TR')+' '+now2.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  var pages=Math.ceil(count/20);
+
+  var pagesHtml='';
+
+  for(var p=0;p<pages;p++){
+    var pageQs=qs.slice(p*20, p*20+20);
+    var baseN=p*20;
+    var questionsHtml='';
+
+    if(style==='yatay'){
+      var left=pageQs.slice(0,10);
+      var right=pageQs.slice(10,20);
+      var leftHtml='';
+      var rightHtml='';
+      left.forEach(function(q,i){
+        var sym=opSymbols[q.op]||'+';
+        leftHtml+='<div class="hbox"><span class="h-num">'+q.a+'</span><span class="h-op">'+sym+'</span><span class="h-num">'+q.b+'</span><span class="h-eq">=</span><span class="h-blank"></span></div>';
+      });
+      right.forEach(function(q,i){
+        var sym=opSymbols[q.op]||'+';
+        rightHtml+='<div class="hbox"><span class="h-num">'+q.a+'</span><span class="h-op">'+sym+'</span><span class="h-num">'+q.b+'</span><span class="h-eq">=</span><span class="h-blank"></span></div>';
+      });
+      questionsHtml='<div class="hpage-wrap"><div class="hgrid"><div class="hcol">'+leftHtml+'</div><div class="hdiv"></div><div class="hcol">'+rightHtml+'</div></div></div>';
+    } else {
+      questionsHtml='<div class="vgrid">';
+      pageQs.forEach(function(q){
+        var sym=opSymbols[q.op]||'+';
+        if(q.op==='bolme'){
+          questionsHtml+='<div class="vbox" style="align-items:center;justify-content:flex-start;padding:4mm 4mm 2mm;"><table class="divt"><tbody><tr><td class="divt-left">'+q.a+'</td><td class="divt-vline" rowspan="2"></td><td class="divt-top">'+q.b+'</td></tr><tr><td class="divt-spacer"></td><td class="divt-ans"></td></tr></tbody></table></div>';
+        } else {
+          questionsHtml+='<div class="vbox"><table class="vt"><tbody><tr><td class="vt-op-cell"></td><td class="vt-num-cell">'+q.a+'</td></tr><tr><td class="vt-op-cell">'+sym+'</td><td class="vt-num-cell">'+q.b+'</td></tr><tr><td colspan="2" class="vt-line-cell"></td></tr><tr><td colspan="2" class="vt-ans-cell"></td></tr></tbody></table></div>';
+        }
+      });
+      questionsHtml+='</div>';
+    }
+
+    var leftMeta=studentName?studentName:'';
+    var rightMeta='Sayfa '+(p+1)+'/'+pages;
+    pagesHtml+='<div class="page"><div class="ph"><div class="ph-top-row"><div class="pmeta-date">'+today+'</div><div class="ptitle">'+titleVal+'</div><div class="pmeta-page">'+rightMeta+'</div></div>'+(leftMeta?'<div class="ph-bottom"><div class="pmeta-left">'+leftMeta+'</div></div>':'')+'</div>'+questionsHtml+'</div>';
+  }
+
+  var opNames={toplama:'Toplama',cikarma:'Cikarma',carpma:'Carpma',bolme:'Bolme',karisik:'Karisik'};
+  var opName=opNames[op]||'Matematik';
+  var lvlNames={kolay:'Kolay',orta:'Orta',zor:'Zor'};
+  var lvlName=lvlNames[lvl]||'';
+  var dateStr=now2.toLocaleDateString('tr-TR').split('.').join('-');
+  var fileName=opName+'-'+lvlName+'-'+count+'Soru-'+dateStr;
+
+  var fullHtml=buildPdfHtml(pagesHtml);
+
+  var btnP=document.getElementById('pdfBtnPrint');
+  btnP.innerHTML='⏳ Hazirlaniyor...';
+  btnP.disabled=true;
+
+  // İçeriği print container'a yaz
+  var parser2=new DOMParser();
+  var doc2=parser2.parseFromString(fullHtml,'text/html');
+  var pc=document.getElementById('printContainer');
+
+  // Stilleri al
+  var styleStr='';
+  doc2.querySelectorAll('style').forEach(function(s){styleStr+=s.textContent;});
+
+  // visibility:hidden ile doldur - ekranda görünmez
+  pc.style.cssText='display:block;visibility:hidden;position:fixed;left:-9999px;top:0;width:794px;';
+  pc.innerHTML='<style>'+styleStr+'</style>';
+  doc2.querySelectorAll('.page').forEach(function(p){
+    pc.appendChild(p.cloneNode(true));
+  });
+
+  function cleanPrint(){
+    pc.style.cssText='display:none;';
+    pc.innerHTML='';
+    btnP.innerHTML='Olustur ve Yazdir';
+    btnP.disabled=false;
+    window.removeEventListener('afterprint', cleanPrint);
+  }
+  window.addEventListener('afterprint', cleanPrint);
+
+  setTimeout(function(){
+    // Print anında pozisyonu sıfırla - @media print devreye girecek
+    pc.style.cssText='display:block;position:fixed;left:-9999px;top:0;width:794px;';
+    window.print();
+  },200);
+}
+
+// ============================================================
+// ZAMAN YARIŞI MOTORU
+// ============================================================
+let tqOpts = {tqOp:'toplama', tqLvl:'kolay', tqTime:'60', tqCount:'20'};
+let tqState = {questions:[], current:0, correct:0, wrong:0, answers:[], timeLeft:60, totalTime:60, timer:null};
+
+function startTimeQuiz(){
+  const count = parseInt(opts.tqCount || tqOpts.tqCount || '20');
+  const timeLimit = parseInt(opts.tqTime || tqOpts.tqTime || '60');
+  const op = opts.tqOp || tqOpts.tqOp || 'toplama';
+  const lvl = opts.tqLvl || tqOpts.tqLvl || 'kolay';
+
+  tqState.questions = generatePDFQuestions(op, lvl, count);
+  tqState.current = 0;
+  tqState.correct = 0;
+  tqState.wrong = 0;
+  tqState.answers = [];
+  tqState.timeLeft = timeLimit;
+  tqState.totalTime = timeLimit;
+
+  document.getElementById('tqSetup').classList.add('hidden');
+  document.getElementById('tqScreen').classList.remove('hidden');
+  document.getElementById('tqResult').classList.add('hidden');
+  document.getElementById('tqQTotal').textContent = tqState.questions.length;
+
+  updateTQTimer();
+  tqRenderQuestion();
+
+  tqState.timer = setInterval(() => {
+    tqState.timeLeft--;
+    updateTQTimer();
+    if(tqState.timeLeft <= 0) endTimeQuiz();
+  }, 1000);
+}
+
+function updateTQTimer(){
+  const pct = tqState.timeLeft / tqState.totalTime;
+  const circumference = 2 * Math.PI * 44; // 276.46
+  const offset = circumference * (1 - pct);
+  const circle = document.getElementById('tqTimerCircle');
+  if(circle) circle.style.strokeDashoffset = offset;
+  const txt = document.getElementById('tqTimerText');
+  if(txt){
+    txt.textContent = tqState.timeLeft;
+    txt.style.color = tqState.timeLeft <= 10 ? '#FF5252' : '#E91E63';
+  }
+  // Çember rengi kırmızıya dön
+  if(circle) circle.style.stroke = tqState.timeLeft <= 10 ? '#FF5252' : '#E91E63';
+}
+
+function tqRenderQuestion(){
+  if(tqState.current >= tqState.questions.length){ endTimeQuiz(); return; }
+  const q = tqState.questions[tqState.current];
+  document.getElementById('tqQNum').textContent = tqState.current + 1;
+  document.getElementById('tqCorrectCount').textContent = tqState.correct;
+  document.getElementById('tqWrongCount').textContent = tqState.wrong;
+  document.getElementById('tqNextWrap').style.display = 'none';
+
+  const area = document.getElementById('tqQuestionArea');
+  const ansLen = String(q.answer).length;
+  area.innerHTML = `
+  <div class="question-horizontal pop-in">
+    <div class="eq-display">
+      <span>${q.a}</span>
+      <span class="eq-op">${q.symbol}</span>
+      <span>${q.b}</span>
+      <span class="eq-eq">=</span>
+      <input type="text" class="answer-input-h" id="tqAns" inputmode="numeric" placeholder="?" autocomplete="off" maxlength="${ansLen+1}">
+    </div>
+    <div class="result-icon" id="tqResultIcon2" style="text-align:center;margin-top:12px;font-size:48px;"></div>
+  </div>`;
+
+  const inp = document.getElementById('tqAns');
+  let answered = false;
+  setTimeout(() => inp?.focus(), 80);
+
+  function tryCheck(){
+    if(answered) return;
+    const val = parseInt(inp.value);
+    if(isNaN(val) || inp.value === '') return;
+    answered = true;
+    inp.disabled = true;
+    if(val === q.answer){
+      inp.classList.add('correct');
+      document.getElementById('tqResultIcon2').innerHTML = '✅';
+      tqState.correct++;
+      tqState.answers.push({q, userAns:val, correct:true});
+      document.getElementById('tqCorrectCount').textContent = tqState.correct;
+      // Doğruysa 400ms sonra otomatik geç
+      setTimeout(() => tqNext(), 400);
+    } else {
+      inp.classList.add('wrong');
+      inp.classList.add('shake');
+      document.getElementById('tqResultIcon2').innerHTML = '❌';
+      setTimeout(() => inp.classList.remove('shake'), 400);
+      tqState.wrong++;
+      tqState.answers.push({q, userAns:val, correct:false});
+      document.getElementById('tqWrongCount').textContent = tqState.wrong;
+      // Yanlışta bekle - "Sonraki" butonu göster
+      document.getElementById('tqNextWrap').style.display = 'flex';
+    }
+  }
+
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter') tryCheck(); });
+  inp.addEventListener('input', () => { if(inp.value.length >= ansLen) tryCheck(); });
+}
+
+function tqNext(){
+  tqState.current++;
+  if(tqState.current >= tqState.questions.length){ endTimeQuiz(); return; }
+  tqRenderQuestion();
+}
+
+function endTimeQuiz(){
+  clearInterval(tqState.timer);
+  document.getElementById('tqScreen').classList.add('hidden');
+  document.getElementById('tqResult').classList.remove('hidden');
+
+  const total = tqState.answers.length;
+  const correct = tqState.correct;
+  const pct = total > 0 ? Math.round((correct/total)*100) : 0;
+  const elapsed = tqState.totalTime - tqState.timeLeft;
+  const perMin = elapsed > 0 ? Math.round((correct / elapsed) * 60) : 0;
+
+  document.getElementById('tqResultIcon').textContent = pct >= 90 ? '🎉' : pct >= 70 ? '🌟' : pct >= 50 ? '😊' : '⏱';
+  document.getElementById('tqResultTitle').textContent = pct >= 90 ? 'Harika! 🎉' : pct >= 70 ? 'Çok İyi! 👍' : pct >= 50 ? 'İyi! 😊' : 'Süre Doldu!';
+  document.getElementById('tqPct').textContent = pct + '%';
+  document.getElementById('tqResC').textContent = correct;
+  document.getElementById('tqResW').textContent = total - correct;
+  document.getElementById('tqResSpd').textContent = perMin;
+
+  const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+  const starsEl = document.getElementById('tqStars');
+  starsEl.innerHTML = '';
+  for(let i=0;i<3;i++){
+    const s = document.createElement('span');
+    s.textContent = i < stars ? '⭐' : '☆';
+    starsEl.appendChild(s);
+  }
+
+  // Kaydet
+  const user = currentUser();
+  if(user){
+    const op = opts.tqOp || tqOpts.tqOp || 'toplama';
+    const lvl = opts.tqLvl || tqOpts.tqLvl || 'kolay';
+    user.sessions.unshift({
+      date: new Date().toLocaleDateString('tr-TR'),
+      op, lvl, correct, total, pct, time: elapsed, mode: 'zaman'
+    });
+    tqState.answers.forEach(a => {
+      const o = a.q.op;
+      if(user.stats[o]){
+        if(a.correct) user.stats[o].correct++; else user.stats[o].wrong++;
+      }
+    });
+    user.stars += stars;
+    updateDashboard();
+  }
+}
+
+function restartTQ(){
+  document.getElementById('tqResult').classList.add('hidden');
+  document.getElementById('tqSetup').classList.remove('hidden');
+}
+function tqQuit(){
+  clearInterval(tqState.timer);
+  document.getElementById('tqScreen').classList.add('hidden');
+  document.getElementById('tqSetup').classList.remove('hidden');
+}
+
+// ============================================================
+// AYARLAR
+// ============================================================
+const LANG_LIST=[
+  {code:'tr',label:'🇹🇷 Türkçe'},{code:'en',label:'🇬🇧 English'},{code:'de',label:'🇩🇪 Deutsch'},
+  {code:'fr',label:'🇫🇷 Français'},{code:'es',label:'🇪🇸 Español'},{code:'pt',label:'🇧🇷 Português'},
+  {code:'ar',label:'🇸🇦 العربية'},{code:'it',label:'🇮🇹 Italiano'},{code:'ru',label:'🇷🇺 Русский'},
+  {code:'ja',label:'🇯🇵 日本語'},{code:'zh',label:'🇨🇳 中文'},{code:'ko',label:'🇰🇷 한국어'},
+  {code:'nl',label:'🇳🇱 Nederlands'}
+];
+
+function renderSettings(){
+  renderThemeGrid();
+  // Dil grid
+  const grid=document.getElementById('langGrid');
+  if(grid){
+    grid.innerHTML=LANG_LIST.map(l=>`
+    <button class="lang-opt ${currentLang===l.code?'active':''}" onclick="changeLang('${l.code}');renderSettings();">${l.label}</button>
+    `).join('');
+  }
+  // Profil sub
+  const user=currentUser();
+  const sub=document.getElementById('settingsUserSub');
+  if(sub&&user) sub.textContent=(user.username?'@'+user.username+' · ':'')+( user.email||'Düzenle');
+  // Tema
+  document.getElementById('themeLight')?.classList.toggle('active',document.body.dataset.theme!=='dark');
+  document.getElementById('themeDark')?.classList.toggle('active',document.body.dataset.theme==='dark');
+}
+
+function setTheme(t){
+  document.body.dataset.theme=t;
+  if(t==='dark'){
+    document.documentElement.style.setProperty('--bg','#1a1a2e');
+    document.documentElement.style.setProperty('--white','#16213e');
+    document.documentElement.style.setProperty('--text','#eee');
+    document.documentElement.style.setProperty('--border','#333');
+    document.body.style.background='#1a1a2e';
+  } else {
+    document.documentElement.style.setProperty('--bg','#F5F6FA');
+    document.documentElement.style.setProperty('--white','#FFFFFF');
+    document.documentElement.style.setProperty('--text','#2D3436');
+    document.documentElement.style.setProperty('--border','#E0E0E0');
+    document.body.style.background='#F5F6FA';
+  }
+  renderSettings();
+}
+
+function resetData(){
+  if(confirm('Tüm veriler silinecek. Emin misiniz?')){
+    appData.users[0].sessions=[];
+    appData.users[0].stars=0;
+    appData.users[0].stats={toplama:{correct:0,wrong:0},cikarma:{correct:0,wrong:0},carpma:{correct:0,wrong:0},bolme:{correct:0,wrong:0}};
+    appData.earnedAwards=[];
+    updateDashboard();
+    alert('Veriler sıfırlandı.');
+  }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+
+const THEMES=[{id:'default',name:'Varsayılan',emoji:'🟣',colors:{'--purple':'#6C5CE7','--purple-dark':'#5A4BD1','--purple-light':'#8B7FF0','--purple-xlight':'#EDE9FF','--bg':'#F5F6FA','--text':'#2D3436','--text-muted':'#636E72','--border':'#E0E0E0','--card-bg':'#FFFFFF','--nav-bg':'#FFFFFF','--header-grad-1':'#6C5CE7','--header-grad-2':'#a29bfe'}},{id:'gece-atesi',name:'Gece Ateşi',emoji:'🔥',colors:{'--purple':'#A74223','--purple-dark':'#530F1E','--purple-light':'#F6BD03','--purple-xlight':'#1a0a05','--bg':'#051427','--text':'#F6BD03','--text-muted':'#A74223','--border':'#530F1E','--card-bg':'#0a1f3a','--nav-bg':'#051427','--header-grad-1':'#000000','--header-grad-2':'#051427'}},{id:'deniz-derinligi',name:'Deniz Derinliği',emoji:'🌊',colors:{'--purple':'#2B7574','--purple-dark':'#12484C','--purple-light':'#2B7574','--purple-xlight':'#0d2528','--bg':'#0E2931','--text':'#E2E2E0','--text-muted':'#2B7574','--border':'#12484C','--card-bg':'#122d35','--nav-bg':'#0E2931','--header-grad-1':'#0E2931','--header-grad-2':'#12484C'}},{id:'celik-safak',name:'Çelik Şafak',emoji:'🚗',colors:{'--purple':'#EAB731','--purple-dark':'#DA7A0E','--purple-light':'#BC9D4B','--purple-xlight':'#1e2830','--bg':'#252E37','--text':'#EAB731','--text-muted':'#659499','--border':'#385560','--card-bg':'#2d3a45','--nav-bg':'#252E37','--header-grad-1':'#252E37','--header-grad-2':'#385560'}},{id:'kahve-molasi',name:'Kahve Molası',emoji:'☕',colors:{'--purple':'#A78D78','--purple-dark':'#6E473B','--purple-light':'#BEB5A9','--purple-xlight':'#2a1a12','--bg':'#1a1008','--text':'#E1D4C2','--text-muted':'#A78D78','--border':'#6E473B','--card-bg':'#241508','--nav-bg':'#1a1008','--header-grad-1':'#291C0E','--header-grad-2':'#6E473B'}},{id:'siyah-altin',name:'Siyah Altın',emoji:'👑',colors:{'--purple':'#FCA311','--purple-dark':'#e08800','--purple-light':'#FCA311','--purple-xlight':'#1a1508','--bg':'#111111','--text':'#FFFFFF','--text-muted':'#E5E5E5','--border':'#14213D','--card-bg':'#1a1a1a','--nav-bg':'#000000','--header-grad-1':'#000000','--header-grad-2':'#14213D'}},{id:'orman-altini',name:'Orman Altını',emoji:'🌿',colors:{'--purple':'#D1A33F','--purple-dark':'#155332','--purple-light':'#FFD500','--purple-xlight':'#0a2015','--bg':'#06362D','--text':'#DEE2B1','--text-muted':'#D1A33F','--border':'#155332','--card-bg':'#0a3d30','--nav-bg':'#06362D','--header-grad-1':'#06362D','--header-grad-2':'#155332'}},{id:'gece-mavisi',name:'Gece Mavisi',emoji:'🌌',colors:{'--purple':'#5483B3','--purple-dark':'#052659','--purple-light':'#7DA0CA','--purple-xlight':'#060f22','--bg':'#021024','--text':'#C1E8FF','--text-muted':'#7DA0CA','--border':'#052659','--card-bg':'#061530','--nav-bg':'#021024','--header-grad-1':'#021024','--header-grad-2':'#052659'}},{id:'yosun',name:'Yosun',emoji:'🌱',colors:{'--purple':'#8EB69B','--purple-dark':'#235347','--purple-light':'#DAF1DE','--purple-xlight':'#091a18','--bg':'#051F20','--text':'#DAF1DE','--text-muted':'#8EB69B','--border':'#163832','--card-bg':'#0a2825','--nav-bg':'#051F20','--header-grad-1':'#051F20','--header-grad-2':'#235347'}},{id:'kivilcim',name:'Kıvılcım',emoji:'⚡',colors:{'--purple':'#FF4C29','--purple-dark':'#334756','--purple-light':'#FF4C29','--purple-xlight':'#12202e','--bg':'#082032','--text':'#D2D2D2','--text-muted':'#7DA0CA','--border':'#2C394B','--card-bg':'#0d2840','--nav-bg':'#082032','--header-grad-1':'#082032','--header-grad-2':'#334756'}},{id:'volkan',name:'Volkan',emoji:'🌋',colors:{'--purple':'#FB6D10','--purple-dark':'#EB3E1B','--purple-light':'#FB6D10','--purple-xlight':'#1e1520','--bg':'#1a1520','--text':'#E8E8E8','--text-muted':'#FB6D10','--border':'#4D3347','--card-bg':'#251e35','--nav-bg':'#18122a','--header-grad-1':'#86112E','--header-grad-2':'#2E2E41'}},{id:'mor-ufuk',name:'Mor Ufuk',emoji:'🌅',colors:{'--purple':'#F3AA20','--purple-dark':'#841E62','--purple-light':'#F3AA20','--purple-xlight':'#180e28','--bg':'#140e22','--text':'#F3AA20','--text-muted':'#346B6D','--border':'#2A445E','--card-bg':'#1c1230','--nav-bg':'#140e22','--header-grad-1':'#58094F','--header-grad-2':'#841E62'}}];
+
+let currentThemeId='default';
+
+function applyTheme(themeId){
+  const theme=THEMES.find(t=>t.id===themeId)||THEMES[0];
+  currentThemeId=theme.id;
+  const root=document.documentElement;
+  Object.entries(theme.colors).forEach(([k,v])=>root.style.setProperty(k,v));
+  const header=document.querySelector('.app-header');
+  if(header) header.style.background='linear-gradient(135deg,'+theme.colors['--header-grad-1']+' 0%,'+theme.colors['--header-grad-2']+' 100%)';
+  const nav=document.querySelector('.main-nav');
+  if(nav) nav.style.background=theme.colors['--nav-bg']||'#fff';
+  document.querySelectorAll('.home-card-v,.card,.settings-section,.register-box,.practice-setup,.report-detail,.student-list,.user-card').forEach(el=>{
+    el.style.background=theme.colors['--card-bg']||'#fff';
+  });
+  localStorage.setItem('arithma_theme',themeId);
+  renderThemeGrid();
+}
+
+function renderThemeGrid(){
+  var grid=document.getElementById('themeGrid');
+  if(!grid) return;
+  var html='';
+  THEMES.forEach(function(t){
+    var active=t.id===currentThemeId;
+    var tidx=THEMES.indexOf(t);
+    html+='<div class="theme-card'+(active?' active':'')+'" onclick="applyTheme(THEMES['+tidx+'].id)">'
+      +'<div class="theme-preview" style="background:linear-gradient(135deg,'+t.colors['--header-grad-1']+','+t.colors['--header-grad-2']+');border:3px solid '+t.colors['--purple']+';">'
+      +'<div style="font-size:22px;">'+t.emoji+'</div>'
+      +'</div>'
+      +'<div class="theme-name" style="color:var(--text);">'+t.name+'</div>'
+      +(active?'<div style="color:#00C853;font-size:11px;font-weight:700;">&#10003; Aktif</div>':'')
+      +'</div>';
+  });
+  grid.innerHTML=html;
+}
+
+// iOS rubber band / bounce engeli
+var lastY = 0;
+document.addEventListener('touchstart', function(e) {
+  lastY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchmove', function(e) {
+  var el = e.target;
+  var scrollEl = null;
+
+  // Scroll yapabilen en yakın parent'ı bul
+  var cur = el;
+  while (cur && cur !== document.documentElement) {
+    var style = window.getComputedStyle(cur);
+    var ov = style.overflowY;
+    if ((ov === 'scroll' || ov === 'auto') && cur.scrollHeight > cur.clientHeight) {
+      scrollEl = cur;
+      break;
+    }
+    cur = cur.parentElement;
+  }
+
+  if (!scrollEl) {
+    // Scroll edilebilir alan yok - tamamen engelle
+    e.preventDefault();
+    return;
+  }
+
+  // Scroll edilebilir alanda sınır kontrolü
+  var deltaY = e.touches[0].clientY - lastY;
+  var atTop = scrollEl.scrollTop === 0;
+  var atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight;
+
+  if ((atTop && deltaY > 0) || (atBottom && deltaY < 0)) {
+    e.preventDefault();
+  }
+
+  lastY = e.touches[0].clientY;
+}, { passive: false });
+
+window.addEventListener('load',()=>{
+  // Kayıt kontrolü
+  const registered = localStorage.getItem('arithma_registered');
+  if(registered){
+    const userData = JSON.parse(registered);
+    const user = currentUser();
+    if(user){
+      user.name = userData.name;
+      user.firstName = userData.name.split(' ')[0];
+      user.lastName = userData.name.split(' ').slice(1).join(' ');
+      user.email = userData.email;
+      user.phone = userData.phone;
+      user.birthDate = userData.birthDate;
+      user.city = userData.city;
+    }
+    document.getElementById('registerOverlay').classList.add('hidden');
+  }
+  // Kayıtlı temayı yükle
+  const savedTheme = localStorage.getItem('arithma_theme');
+  if (savedTheme) applyTheme(savedTheme);
+
+  updateDashboard();
+  renderAwards();
+  renderUsers();
+  renderReport();
+  document.querySelectorAll('[data-val="toplama"][onclick*="pdfOp"]').forEach(b=>b.classList.add('selected'));
+});
+
+function completeRegister(){
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const birth = document.getElementById('regBirth').value;
+  const city = document.getElementById('regCity').value.trim();
+
+  // Validasyon
+  let valid = true;
+  if(!name){document.getElementById('regNameErr').style.display='block';valid=false;}
+  else{document.getElementById('regNameErr').style.display='none';}
+  if(!email||!email.includes('@')){document.getElementById('regEmailErr').style.display='block';valid=false;}
+  else{document.getElementById('regEmailErr').style.display='none';}
+  if(!phone){document.getElementById('regPhoneErr').style.display='block';valid=false;}
+  else{document.getElementById('regPhoneErr').style.display='none';}
+
+  if(!valid) return;
+
+  // Kaydet
+  const userData = {name, email, phone, birthDate:birth, city};
+  localStorage.setItem('arithma_registered', JSON.stringify(userData));
+
+  const user = currentUser();
+  if(user){
+    user.name = name;
+    user.firstName = name.split(' ')[0];
+    user.lastName = name.split(' ').slice(1).join(' ');
+    user.email = email;
+    user.phone = phone;
+    user.birthDate = birth;
+    user.city = city;
+  }
+
+  document.getElementById('registerOverlay').classList.add('hidden');
+  updateDashboard();
+  renderUsers();
+}
+</script>
+</body>
+</html>
